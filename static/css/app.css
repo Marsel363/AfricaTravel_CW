@@ -1,0 +1,517 @@
+:root {
+    --tblr-primary: #b65c2e;
+    --tblr-primary-rgb: 182,92,46;
+    --tblr-font-sans-serif: Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+.page {
+    min-height: 100vh;
+}
+
+.page > .page-wrapper {
+    flex: 1 0 auto;
+}
+
+.page-wrapper>.container-xl {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+[data-bs-theme="dark"] {
+    --tblr-link-color: #ffb184;
+    --tblr-link-color-rgb: 255, 177, 132;
+    --tblr-link-hover-color: #ffd1b6;
+    --tblr-link-hover-color-rgb: 255, 209, 182;
+}
+
+.navbar-nav .nav-link {
+    flex-direction: row;
+    gap: 4px;
+}
+
+.navbar .nav-link .badge {
+    position: static;
+    transform: none;
+}
+
+body {
+    background: var(--tblr-bg-surface-secondary,#f5f4f0);
+}
+
+.btn-primary {
+    --tblr-btn-bg: #b65c2e;
+    --tblr-btn-border-color: #b65c2e;
+    --tblr-btn-hover-bg: #934720;
+    --tblr-btn-hover-border-color: #934720;
+}
+
+.brand {
+    letter-spacing: .08em;
+    font-size: 16px;
+    gap: 10px;
+}
+
+.brand b {
+    font-weight: 400;
+}
+
+.brand-icon {
+    background: #b65c2e;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 8px;
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+.navbar {
+    min-height: 80px;
+}
+
+.nav-link.active {
+    font-weight: 700;
+    color: var(--tblr-primary)!important;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 18px;
+    min-height: 430px;
+    background: #353d2d;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,rgba(19,27,20,.87),rgba(19,27,20,.15));
+    z-index: -1;
+}
+
+.hero-content {
+    padding: 55px;
+    max-width: 710px;
+}
+
+.hero h1 {
+    font-size: clamp(32px,3.5vw,49px);
+    line-height: 1.1;
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+
+.hero p {
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 1.7;
+    opacity: .88;
+    margin: 22px 0 28px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: .22em;
+    color: #f2cba6;
+}
+
+.tour-image {
+    height: 200px;
+    object-fit: cover;
+}
+
+.tour-card {
+    overflow: hidden;
+    transition: transform .2s;
+}
+
+.tour-card:hover {
+    transform: translateY(-3px);
+}
+
+.tour-card .card-title {
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.tour-card .card-body {
+    padding: 22px;
+}
+
+.favorite-btn[aria-pressed=true] {
+    color: #b65c2e;
+    background: #fae9dd;
+}
+
+.detail-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.booking-panel {
+    position: sticky;
+    top: 22px;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: min(420px,90vw);
+    z-index: 1090;
+    box-shadow: 0 8px 30px #0002;
+}
+
+.catalog-list .tour-column {
+    width: 100%;
+}
+
+.catalog-list .tour-card {
+    display: flex;
+    flex-direction: row;
+}
+
+.catalog-list .tour-card>a {
+    width: 32%;
+    flex-shrink: 0;
+}
+
+.catalog-list .tour-image {
+    height: 100%;
+    min-height: 220px;
+}
+
+.catalog-list .card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.site-footer {
+    margin-top: 2rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--tblr-border-color);
+    background: var(--tblr-bg-surface);
+}
+
+.site-footer .container-xl,
+.footer-contacts,
+.footer-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+}
+
+.site-footer .container-xl {
+    justify-content: space-between;
+    padding-inline: 20px;
+}
+
+.site-footer a {
+    color: var(--tblr-body-color);
+}
+
+.site-footer .footer-brand {
+    gap: .6rem;
+    font-weight: 600;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+@media (max-width: 767px) {
+    .site-footer .container-xl,
+    .footer-contacts {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+input,select {
+    max-width: 100%;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+#tour-results[aria-busy=true] {
+    opacity: .55;
+    pointer-events: none;
+}
+
+button:focus-visible,a:focus-visible {
+    outline: 3px solid #db9b68;
+    outline-offset: 3px;
+}
+
+@media(min-width:768px) and (max-width:1199px) {
+    .hero-content {
+        padding: 38px;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .navbar .nav-link {
+        font-size: 13px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .brand {
+        font-size: 13px;
+    }
+
+}
+
+@media(max-width:991px) {
+    #filters .card-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 16px;
+    }
+
+    #filters label {
+        grid-column: 1/-1;
+        margin-bottom: 0;
+    }
+
+    #filters input,#filters select {
+        grid-column: 1/-1;
+    }
+
+    .booking-panel {
+        position: static;
+    }
+
+}
+
+@media(max-width:767px) {
+    .navbar {
+        min-height: 66px;
+    }
+
+    .navbar-collapse {
+        padding: 15px 0;
+    }
+
+    .hero-content {
+        padding: 28px 24px;
+    }
+
+    .hero {
+        min-height: 390px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero:after {
+        background: linear-gradient(90deg,rgba(19,27,20,.9),rgba(19,27,20,.4));
+    }
+
+    .tour-image {
+        height: 210px;
+    }
+
+    .detail-image {
+        height: 240px;
+    }
+
+    .catalog-list .tour-card {
+        flex-direction: column;
+    }
+
+    .catalog-list .tour-card>a {
+        width: 100%;
+    }
+
+    .catalog-list .tour-image {
+        height: 210px;
+    }
+
+    .page-title {
+        font-size: 26px;
+    }
+
+    .booking-panel .card-body {
+        padding: 18px;
+    }
+
+    .card-body p {
+        overflow-wrap: anywhere;
+    }
+
+    .container-xl {
+        --tblr-gutter-x: 1.5rem;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none!important;
+        scroll-behavior: auto!important;
+    }
+
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.contact-details {
+    display: grid;
+    gap: 24px;
+}
+
+.contact-details dt {
+    font-size: 12px;
+    color: var(--tblr-secondary);
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.contact-details dd {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-details a {
+    color: inherit;
+}
+
+.contacts-intro {
+    max-width: 640px;
+}
+
+.contact-callout {
+    background: var(--tblr-bg-surface);
+    height: 100%;
+}
+
+@media(max-width:767px) {
+    .brand-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .contact-details dd {
+        font-size: 16px;
+    }
+
+}
+
+[data-booking] ~ .only-empty {
+    display: none;
+}
+
+[data-booking] img {
+    object-fit: cover;
+}
+
+.trip-list:not([hidden]) {
+    display: grid;
+    gap: .5rem;
+}
+
+.trip-choice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .3rem .6rem;
+    padding: .65rem;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: .5rem;
+}
+
+.trip-choice small {
+    margin-left: auto;
+}
+
+.trip-calendar {
+    border: 1px solid var(--tblr-border-color);
+    border-radius: .65rem;
+    padding: .5rem;
+}
+
+.trip-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .15rem;
+    text-align: center;
+}
+
+.trip-calendar-day {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 2rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: .4rem;
+    font: inherit;
+    color: var(--tblr-secondary);
+    background: transparent;
+}
+
+button.trip-calendar-day:not(:disabled) {
+    border-color: var(--tblr-border-color);
+    color: var(--tblr-body-color);
+    background: var(--tblr-bg-surface-secondary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button.trip-calendar-day:hover:not(:disabled) {
+    border-color: var(--tblr-primary);
+}
+
+button.trip-calendar-day[aria-pressed="true"] {
+    border-color: var(--tblr-primary);
+    background: var(--tblr-primary);
+    color: #fff;
+}
+
+button.trip-calendar-day:disabled {
+    text-decoration: line-through;
+}
+
+.trip-calendar-day:focus-visible {
+    outline: 2px solid var(--tblr-body-color);
+    outline-offset: -2px;
+}
+
+#travelers {
+    width: 4.5rem;
+    flex: none;
+}
+
+#schedule {
+    scroll-margin-top: 1rem;
+}

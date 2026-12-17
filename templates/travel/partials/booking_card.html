@@ -1,0 +1,27 @@
+{% load static quantities %}
+<div class="col-12 col-lg-6" data-booking>
+    <article class="card h-100">
+        <div class="card-header d-flex justify-content-between gap-2">
+            <h3 class="card-title">Заявка №{{ booking.id }}</h3>
+            <span
+                class="badge {% if booking.status == 'new' %}bg-green-lt{% else %}bg-secondary-lt{% endif %}"
+                id="status-{{ booking.id }}"
+            >{{ booking.get_status_display }}</span>
+        </div>
+        <div class="card-body">
+            <a class="d-flex align-items-center gap-3 mb-3" href="{% url 'detail' booking.trip.tour_id %}">
+                <img class="rounded object-fit-cover" src="{% static booking.trip.tour.image %}" width="96" height="76" alt="">
+                <span>
+                    <strong class="d-block h3 mb-1">{{ booking.trip.tour.title }}</strong>
+                    Подробнее о туре →
+                </span>
+            </a>
+            <p class="text-secondary">{{ booking.period }} · {{ booking.travelers|travelers }}</p>
+            <p class="text-break">{{ booking.name }} · {{ booking.email }}</p>
+            <div class="h2">{{ booking.total|floatformat:"0g" }}&nbsp;₽</div>
+            {% if booking.status == 'new' %}
+                <button class="btn btn-outline-danger" data-cancel="{{ booking.id }}">Отменить заявку</button>
+            {% endif %}
+        </div>
+    </article>
+</div>

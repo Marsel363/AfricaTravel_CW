@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Мои заявки — Africa Travel{% endblock %}
+{% block content %}
+    <div class="page-pretitle">ЛИЧНЫЙ МАРШРУТ</div>
+    <h1 class="page-title mb-2">Мои заявки</h1>
+    <p class="text-secondary mb-4">Ваши поездки и актуальный статус обращения.</p>
+    {% for status, title, items in groups %}
+        <section class="mb-4" data-group="{{ status }}">
+            <h2>{{ title }}</h2>
+            <div class="row row-cards">
+                {% for booking in items %}
+                    {% include 'travel/partials/booking_card.html' %}
+                {% endfor %}
+                <p class="text-secondary col-12 only-empty">
+                    {% if status == 'new' %}Активных заявок пока нет.{% else %}Отменённых заявок нет.{% endif %}
+                </p>
+            </div>
+        </section>
+    {% empty %}
+        <div class="row row-cards">
+            <div class="col-12">
+                <div class="card empty p-5">
+                    <h2>Первое путешествие впереди</h2>
+                    <p class="text-secondary">Выберите тур и отправьте заявку на странице маршрута.</p>
+                    <a class="btn btn-primary" href="{% url 'catalog' %}">Подобрать тур</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

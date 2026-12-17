@@ -1,0 +1,14 @@
+{% load static %}
+<footer class="footer site-footer">
+    <div class="container-xl">
+        <a class="footer-brand" href="{% url 'home' %}">
+            <img src="{% static 'images/logo.png' %}" alt="" width="34" height="34">
+            <span>© {% now "Y" %} Africa Travel</span>
+        </a>
+        <div class="footer-contacts">
+            <a href="tel:+79990010101">+7 (999) 001-01-01</a>
+            <a href="mailto:africa-travel@mail.ru">africa-travel@mail.ru</a>
+            <a href="{% url 'about' %}">Контакты и информация</a>
+        </div>
+    </div>
+</footer>
