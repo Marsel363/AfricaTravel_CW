@@ -38,6 +38,10 @@ body {
     background: var(--tblr-bg-surface-secondary,#f5f4f0);
 }
 
+html[data-bs-theme="light"] body {
+    background-color: #fcf8ef;
+}
+
 .btn-primary {
     --tblr-btn-bg: #b65c2e;
     --tblr-btn-border-color: #b65c2e;
@@ -68,65 +72,123 @@ body {
     min-height: 80px;
 }
 
+#theme-toggle {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--tblr-body-color);
+}
+
+#theme-toggle:hover {
+    color: var(--tblr-link-color);
+}
+
+[data-bs-theme="light"] #theme-toggle .sun,
+[data-bs-theme="dark"] #theme-toggle .moon {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    #theme-toggle {
+        order: 2;
+        margin-left: 1rem;
+        border-left: 1px solid var(--tblr-border-color);
+        padding-left: 1.25rem;
+        height: 28px;
+    }
+}
+
+@media (max-width: 374px) {
+    .navbar .brand {
+        font-size: 13px;
+        margin-right: 0;
+        gap: 6px;
+    }
+}
+
 .nav-link.active {
     font-weight: 700;
     color: var(--tblr-primary)!important;
 }
 
+@font-face {
+    font-family: 'Manrope';
+    src: url('../fonts/manrope/manrope-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Manrope';
+    src: url('../fonts/manrope/manrope-cyrillic-wght-normal.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+    unicode-range: U+0400-052F, U+2116;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/playfair-display/playfair-display-latin-wght-normal.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/playfair-display/playfair-display-cyrillic-wght-normal.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+    unicode-range: U+0400-052F, U+2116;
+}
+
 .hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    border-radius: 18px;
-    min-height: 430px;
-    background: #353d2d;
-    color: white;
+    font-family: Manrope, sans-serif;
     display: flex;
     align-items: center;
+    background: #291d10 url('../images/leopard.png') center / cover no-repeat;
+    border-radius: 16px;
+    color: #fffaf0;
+    min-height: clamp(360px, 31vw, 455px);
+    padding: 36px 5%;
 }
-
-.hero-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
+.hero-kicker {
+    margin-bottom: 15px;
+    color: #ffda9d;
+    font: 700 11px/1.5 Manrope, sans-serif;
+    letter-spacing: .19em;
+    text-transform: uppercase;
 }
-
-.hero:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg,rgba(19,27,20,.87),rgba(19,27,20,.15));
-    z-index: -1;
-}
-
-.hero-content {
-    padding: 55px;
-    max-width: 710px;
-}
-
-.hero h1 {
-    font-size: clamp(32px,3.5vw,49px);
-    line-height: 1.1;
-    font-weight: 750;
-    letter-spacing: -.035em;
-}
-
 .hero p {
-    max-width: 480px;
-    font-size: 17px;
-    line-height: 1.7;
-    opacity: .88;
-    margin: 22px 0 28px;
+    max-width: min(475px, 46vw);
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.65;
+    text-wrap: balance;
+    text-shadow: 0 1px 5px #0009;
 }
-
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: .22em;
-    color: #f2cba6;
+.hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 650;
+    font-size: clamp(44px, 4.25vw, 65px);
+    letter-spacing: -.025em;
+    line-height: 1.06;
+    margin-bottom: 18px;
 }
+.hero .btn {
+    font-family: inherit;
+    font-weight: 750;
+    gap: 18px;
+    font-size: 16px;
+    padding: 14px 24px;
+    border-radius: 8px;
+}
+.hero .btn span { font: 24px/1 Arial, sans-serif; }
+.hero .btn span { transition: transform .2s; }
+.hero .btn:hover span { transform: translateX(4px); }
 
 .tour-image {
     height: 200px;
@@ -263,14 +325,6 @@ button:focus-visible,a:focus-visible {
 }
 
 @media(min-width:768px) and (max-width:1199px) {
-    .hero-content {
-        padding: 38px;
-    }
-
-    .hero {
-        min-height: 380px;
-    }
-
     .navbar .nav-link {
         font-size: 13px;
         padding-left: 8px;
@@ -314,21 +368,19 @@ button:focus-visible,a:focus-visible {
         padding: 15px 0;
     }
 
-    .hero-content {
-        padding: 28px 24px;
-    }
-
     .hero {
-        min-height: 390px;
+        padding: 26px 20px;
+        min-height: 0;
+        padding-top: 215px;
+        align-items: end;
+        background-image: linear-gradient(transparent 130px, #201608dd 265px, #201608 359px), url('../images/leopard.png');
+        background-position: 76% top;
+        background-size: 100% 100%, auto 360px;
     }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .hero:after {
-        background: linear-gradient(90deg,rgba(19,27,20,.9),rgba(19,27,20,.4));
-    }
+    .hero-kicker { font-size: 10px; letter-spacing: .13em; margin-bottom: 10px; }
+    .hero p { max-width: 430px; font-size: 14px; margin-bottom: 18px; text-wrap: pretty; }
+    .hero h1 { font-size: clamp(27px, 8.6vw, 44px); margin-bottom: 14px; }
+    .hero .btn { font-size: 14px; gap: 10px; padding: 11px 16px; }
 
     .tour-image {
         height: 210px;

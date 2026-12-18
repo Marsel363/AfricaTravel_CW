@@ -1,9 +1,25 @@
 import importlib.util
+import errno
+import socket
 import subprocess
 import sys
 import os
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
+
+HOST = '127.0.0.1'
+PORT = 8006
+address = f'{HOST}:{PORT}'
+
+# Give feedback before installing packages or touching the database.
+with socket.socket() as probe:
+    try:
+        probe.bind((HOST, PORT))
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE:
+            raise
+        sys.exit(f'Порт {PORT} уже занят. Проверьте http://{address}/ '
+                 'или остановите предыдущий сервер перед повторным запуском.')
 
 
 def run(*args):
@@ -20,5 +36,5 @@ django.setup()
 from travel.models import Tour
 if not Tour.objects.exists():
     run('manage.py', 'seed_data')
-print('AfricaTravel: http://127.0.0.1:8006/tours/  Остановка: Ctrl+C', flush=True)
-run('manage.py', 'runserver', '127.0.0.1:8006', '--noreload')
+print(f'AfricaTravel: http://{address}/tours/  Остановка: Ctrl+C', flush=True)
+sys.exit(subprocess.call([sys.executable, 'manage.py', 'runserver', address, '--noreload']))
