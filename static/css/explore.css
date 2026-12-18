@@ -70,6 +70,14 @@
     object-fit: cover;
 }
 
+.explore-tour img[src$="/tunis.jpg"] {
+    object-position: 30% center;
+}
+
+.explore-tour img[src$="/chobe_national_park.jpg"] {
+    object-position: 65% center;
+}
+
 .explore-tour-body {
     padding: 19px;
     min-width: 0;
@@ -102,6 +110,11 @@
     overflow: hidden;
     min-width: 0;
     scroll-margin-top: 16px;
+}
+
+.explore-detail-photo:is([src$="/tunis.jpg"], [src$="/chobe_national_park.jpg"]) {
+    height: auto;
+    aspect-ratio: 2 / 1;
 }
 
 .explore-detail-photo {
