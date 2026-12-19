@@ -1,0 +1,9 @@
+<nav class="card card-body mb-4" aria-label="Управление агентством">
+    <h2 class="subheader mb-3">Управление агентством</h2>
+    <div class="d-flex flex-wrap gap-2">
+        {% if section %}<a class="btn" href="{% url 'account' %}">← Кабинет</a>{% endif %}
+        {% for key, label in tabs.items %}
+            <a class="btn {% if section == key %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'office' key %}">{{ label }}</a>
+        {% endfor %}
+    </div>
+</nav>

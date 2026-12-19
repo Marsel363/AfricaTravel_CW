@@ -19,6 +19,13 @@
             <p class="text-secondary">{{ booking.period }} · {{ booking.travelers|travelers }}</p>
             <p class="text-break">{{ booking.name }} · {{ booking.email }}</p>
             <div class="h2">{{ booking.total|floatformat:"0g" }}&nbsp;₽</div>
+            {% if booking.cancellation_reason %}
+                <div class="alert alert-warning text-break">
+                    <strong>Поездку отменил организатор</strong>
+                    <p class="mb-2">{{ booking.cancellation_reason }}</p>
+                    <a href="{% url 'catalog' %}">Подобрать другой тур →</a>
+                </div>
+            {% endif %}
             {% if booking.status == 'new' %}
                 <button class="btn btn-outline-danger" data-cancel="{{ booking.id }}">Отменить заявку</button>
             {% endif %}

@@ -1,12 +1,16 @@
 from django.urls import path
 from . import views
 from . import explore_api
-from . import accounts
+from . import accounts, departures, office
 
 urlpatterns = [
+    path('account/manage/<str:section>/', office.listing, name='office'),
+    path('account/manage/<str:section>/add/', office.edit, name='office_add'),
+    path('account/manage/<str:section>/<int:pk>/', office.edit, name='office_edit'),
     path('register/', accounts.register, name='register'),
     path('login/', accounts.sign_in, name='login'),
     path('logout/', accounts.sign_out, name='logout'),
+    path('account/departures/', departures.manage, name='manage_departures'),
     path('account/', accounts.dashboard, name='account'),
     path('account/edit/', accounts.edit_profile, name='edit_profile'),
     path('account/password/', accounts.password, name='password'),

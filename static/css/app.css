@@ -710,6 +710,9 @@ button.trip-calendar-day:disabled {
 .travel-avatar[data-icon="3"] { background-position: 97.1% 5.4%; }
 .travel-avatar[data-icon="4"] { background-position: 25.47% 95.14%; }
 .travel-avatar[data-icon="5"] { background-position: 73.97% 95.5%; }
+.travel-avatar[data-icon="admin"] {
+    background: url('../images/avatars/admin-lion.png') center / 104% no-repeat;
+}
 .navbar .travel-avatar { width: 44px; }
 .profile-icon { width: 100px; }
 .avatar-options {

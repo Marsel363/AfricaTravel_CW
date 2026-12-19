@@ -83,6 +83,7 @@ class TourDate(models.Model):
     departure_date = models.DateField('Дата выезда')
     capacity = models.PositiveSmallIntegerField('Мест', validators=[MinValueValidator(1)])
     is_active = models.BooleanField('Открыт', default=True)
+    closure_reason = models.CharField('Причина закрытия', max_length=400, blank=True, editable=False)
 
     class Meta:
         ordering = ['departure_date']
@@ -131,6 +132,7 @@ class TourDate(models.Model):
 class Booking(models.Model):
     owner = models.CharField(max_length=32, db_index=True, null=True, blank=True)
     user = models.ForeignKey('auth.User', on_delete=models.PROTECT, null=True, blank=True)
+    cancellation_reason = models.CharField('Причина отмены организатором', max_length=400, blank=True, editable=False)
     trip = models.ForeignKey(TourDate, on_delete=models.PROTECT, related_name='bookings', verbose_name='Выезд')
     name = models.CharField('Имя', max_length=80)
     email = models.EmailField('Email')

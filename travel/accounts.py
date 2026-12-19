@@ -13,6 +13,8 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .models import Booking, Favorite, Profile
+from .departures import management_context
+from .office import sections
 
 
 class ProfileForm(forms.Form):
@@ -25,6 +27,8 @@ class ProfileForm(forms.Form):
     def __init__(self, *args, user=None, **kwargs):
         self.user = user or User()
         super().__init__(*args, **kwargs)
+        if self.user.is_superuser:
+            self.fields.pop('avatar')
 
     def clean_email(self):
         email = User.normalize_username(self.cleaned_data['email']).lower()
@@ -40,7 +44,8 @@ class ProfileForm(forms.Form):
         user.email = self.cleaned_data['email']
         user.first_name = self.cleaned_data['first_name']
         user.save()
-        Profile.objects.update_or_create(user=user, defaults={'avatar': self.cleaned_data['avatar']})
+        if 'avatar' in self.cleaned_data:
+            Profile.objects.update_or_create(user=user, defaults={'avatar': self.cleaned_data['avatar']})
         return user
 
 
@@ -69,7 +74,8 @@ class RegisterForm(ProfileForm):
 
 
 class LoginForm(forms.Form):
-    email = forms.EmailField(label='Электронная почта', max_length=150)
+    email = forms.CharField(label='Электронная почта или логин администратора', max_length=150,
+                            widget=forms.TextInput(attrs={'autocomplete': 'username'}))
     password = forms.CharField(label='Пароль', strip=False, widget=forms.PasswordInput)
 
 
@@ -116,12 +122,13 @@ def sign_in(request):
         return redirect('account')
     form = LoginForm(request.POST if request.method == 'POST' else None)
     if form.is_valid():
-        email = User.normalize_username(form.cleaned_data['email']).lower()
-        user = authenticate(request, username=email, password=form.cleaned_data['password'])
-        if user and user.email.lower() == email:
+        identifier = User.normalize_username(form.cleaned_data['email'])
+        username = identifier.lower() if '@' in identifier else identifier
+        user = authenticate(request, username=username, password=form.cleaned_data['password'])
+        if user and (user.is_staff or user.email.lower() == username):
             with transaction.atomic():
                 return finish_login(request, user)
-        form.add_error(None, 'Проверьте электронную почту и пароль.')
+        form.add_error(None, 'Проверьте логин и пароль.')
     return form_page(request, form, 'Вход', 'Войти')
 
 
@@ -136,6 +143,10 @@ def dashboard(request):
     active = Booking.objects.filter(user=request.user, status='new')
     upcoming = active.filter(trip__departure_date__gte=timezone.localdate())
     return render(request, 'travel/account.html', {
+        'tabs': sections(request.user),
+        'management': management_context(request),
+        'notices': Booking.objects.filter(user=request.user, status='cancelled',
+            trip__departure_date__gte=timezone.localdate()).exclude(cancellation_reason='').select_related('trip__tour'),
         'active_count': active.count(),
         'upcoming': upcoming.select_related('trip__tour').order_by('trip__departure_date').first(),
     })

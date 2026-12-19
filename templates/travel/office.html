@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ title }} — Управление агентством{% endblock %}
+{% block content %}
+{% include 'travel/partials/office_tabs.html' %}
+{% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+{% if form %}
+<section class="card card-body mx-auto" style="max-width:44rem">
+    {% if section == 'bookings' %}
+        <h1 class="page-title mb-3">Отменить заявку №{{ item.pk }}?</h1>
+        <p class="text-break">{{ item.name }} · {{ item.trip.tour }} · {{ item.period }}</p>
+        <p>Освободится мест: {{ item.travelers }}. Остальные заявки сохранятся.</p>
+    {% else %}
+        <h1 class="page-title mb-3">{{ title }} · {% if item %}Редактирование{% else %}Добавление{% endif %}</h1>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small class="text-secondary">{{ field.help_text }}</small>{% endif %}
+                {% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}
+            </div>
+        {% endfor %}
+        <div class="d-flex flex-wrap gap-2">
+            {% if section == 'bookings' %}<button class="btn btn-danger">Подтвердить отмену</button>
+            {% else %}<button class="btn btn-primary">Сохранить</button>{% endif %}
+            <a class="btn" href="{% url 'office' section %}">Назад</a>
+        </div>
+    </form>
+</section>
+{% else %}
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+    <h1 class="page-title me-auto">{{ title }} · {{ page.paginator.count }}</h1>
+    {% if section == 'dates' and perms.travel.change_tourdate and perms.travel.change_booking %}
+        <a class="btn" href="{% url 'account' %}#departures">Открыть или закрыть выезды</a>
+    {% endif %}
+    {% if can_add %}<a class="btn btn-primary" href="{% url 'office_add' section %}">+ Добавить</a>{% endif %}
+</div>
+<form class="row g-2 mb-3" method="get">
+    <div class="col-md"><input class="form-control" name="q" value="{{ q }}" aria-label="Поиск" placeholder="{% if section == 'bookings' %}Имя, почта или тур{% elif section == 'dates' %}Название тура{% else %}Поиск по названию{% endif %}"></div>
+    {% if section == 'bookings' %}
+        <div class="col-md-auto"><select name="status" aria-label="Статус" class="form-select">
+            <option value="">Все заявки</option>
+            <option value="new" {% if status == 'new' %}selected{% endif %}>Активные</option>
+            <option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>Отменённые</option>
+        </select></div>
+    {% endif %}
+    <div class="col-auto"><button class="btn">Найти</button></div>
+    {% if q or status %}<div class="col-auto"><a class="btn btn-link" href="{% url 'office' section %}">Сбросить</a></div>{% endif %}
+</form>
+<section class="card">
+{% for item in page %}
+    <article class="d-flex flex-wrap align-items-center gap-3 p-3 {% if not forloop.last %}border-bottom{% endif %}">
+        {% if section == 'tours' %}<img class="rounded" width="104" height="70" style="object-fit:cover" src="{% static item.image %}" alt="">{% endif %}
+        <div class="me-auto text-break" style="min-width:0">
+        {% if section == 'bookings' %}
+            <h3 class="mb-1">№{{ item.pk }} · {{ item.trip.tour }} · {{ item.get_status_display }}</h3>
+            <div>{{ item.period }} · Туристов: {{ item.travelers }} · {{ item.total|floatformat:"0g" }} ₽</div>
+            <div class="text-secondary">{{ item.name }} · {{ item.email }}</div>
+            {% if item.cancellation_reason %}<div>{{ item.cancellation_reason }}</div>{% endif %}
+        {% elif section == 'dates' %}
+            <h3 class="mb-1">{{ item.tour }} · {{ item.departure_date|date:"d.m.Y" }}</h3>
+            {% if item.is_active %}Открыт{% else %}Закрыт{% endif %} · Занято мест: {{ item.occupied }} из {{ item.capacity }}
+        {% elif section == 'tours' %}
+            <h3 class="mb-1">{{ item.title }}</h3>
+            {{ item.country }} · {{ item.category }} · {{ item.price|floatformat:"0g" }} ₽
+        {% else %}
+            <strong>{{ item.name }}</strong> · {{ item.slug }}
+        {% endif %}
+        </div>
+        {% if can_edit %}
+            {% if section != 'bookings' %}<a class="btn" href="{% url 'office_edit' section item.pk %}">Изменить</a>
+            {% elif item.status == 'new' %}<a class="btn btn-outline-danger" href="{% url 'office_edit' section item.pk %}">Отменить заявку</a>{% endif %}
+        {% endif %}
+    </article>
+{% empty %}<p class="p-4 mb-0">Записей нет.</p>{% endfor %}
+</section>
+{% if page.has_other_pages %}
+<nav class="d-flex gap-3 align-items-center justify-content-center mt-3">
+    {% if page.has_previous %}<a class="btn" href="?q={{ q|urlencode }}&status={{ status|urlencode }}&page={{ page.previous_page_number }}">Назад</a>{% endif %}
+    {{ page.number }} из {{ page.paginator.num_pages }}
+    {% if page.has_next %}<a class="btn" href="?q={{ q|urlencode }}&status={{ status|urlencode }}&page={{ page.next_page_number }}">Далее</a>{% endif %}
+</nav>
+{% endif %}
+{% endif %}
+{% endblock %}

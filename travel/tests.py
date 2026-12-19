@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from django.contrib.auth.models import Permission, User
+from django.forms.models import model_to_dict
 from django.core.management import call_command
 from django.db.models import ProtectedError
 from django.test import Client, TestCase
@@ -308,3 +310,158 @@ class AccountTests(TestCase):
         self.assertEqual(Favorite.objects.count(), 1)
         self.assertContains(other.get('/bookings/'), booking.email)
         self.assertContains(other.get('/favorites/'), self.tour.title)
+
+
+class DepartureManagementTests(TestCase):
+    url = '/account/departures/'
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_data')
+        cls.admin = User.objects.create_superuser(username='manager', password='Test12345!')
+        cls.visitor = User.objects.create_user(username='tourist@example.org')
+        cls.tour = Tour.objects.get(country__slug='kenya')
+        cls.trips = list(cls.tour.departures.all()[:2])
+        cls.data = {'tour': cls.tour.pk, 'trips': [t.pk for t in cls.trips],
+                    'action': 'close', 'reason': 'Отменён рейс'}
+        cls.booking = Booking.objects.create(trip=cls.trips[0], user=cls.visitor,
+                                             travelers=2, total=cls.tour.price * 2)
+
+    def test_admin_avatar(self):
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get('/account/'), 'data-icon="admin"', count=2)
+        self.assertNotContains(self.client.get('/account/edit/'), 'name="avatar"')
+        self.client.force_login(self.visitor)
+        self.assertNotContains(self.client.get('/account/'), 'data-icon="admin"')
+        self.assertContains(self.client.get('/account/edit/'), 'name="avatar"', count=5)
+
+    def test_staff_login_and_access(self):
+        self.assertEqual(self.client.post(self.url, self.data).status_code, 302)
+        self.client.force_login(self.visitor)
+        self.assertNotContains(self.client.get('/account/'), 'Управление выездами')
+        self.assertEqual(self.client.post(self.url, self.data).status_code, 403)
+        self.visitor.is_staff = True
+        self.visitor.save()
+        self.assertEqual(self.client.post(self.url, self.data).status_code, 403)
+        self.client.logout()
+        response = self.client.post('/login/', {'email': 'manager', 'password': 'Test12345!'}, follow=True)
+        self.assertContains(response, 'Управление выездами')
+
+    def test_close_notice_and_reopen(self):
+        self.client.force_login(self.admin)
+        old = Booking.objects.create(trip=self.trips[1], user=self.visitor, travelers=1,
+                                     total=self.tour.price, status='cancelled')
+        preview = self.client.post(self.url, self.data)
+        self.assertEqual(preview.context['people'], 2)
+        self.assertTrue(self.tour.departures.get(pk=self.trips[0].pk).is_active)
+        response = self.client.post(self.url, {'token': preview.context['token']}, follow=True)
+        self.assertContains(response, 'Отменено заявок: 1')
+        self.assertFalse(self.tour.departures.filter(pk__in=self.data['trips'], is_active=True).exists())
+        old.refresh_from_db()
+        self.assertFalse(old.cancellation_reason)
+        tourist = Client()
+        tourist.force_login(self.visitor)
+        for page in ['/account/', '/bookings/']:
+            self.assertContains(tourist.get(page), self.data['reason'])
+        preview = self.client.post(self.url, dict(self.data, action='open'))
+        self.client.post(self.url, {'token': preview.context['token']})
+        self.assertTrue(self.tour.departures.get(pk=self.trips[0].pk).is_active)
+        self.booking.refresh_from_db()
+        self.assertEqual(self.booking.status, 'cancelled')
+        self.assertEqual(self.booking.cancellation_reason, self.data['reason'])
+
+    def test_changed_bookings_block_confirmation(self):
+        self.client.force_login(self.admin)
+        preview = self.client.post(self.url, self.data)
+        Booking.objects.filter(pk=self.booking.pk).update(travelers=3)
+        response = self.client.post(self.url, {'token': preview.context['token']}, follow=True)
+        self.assertContains(response, 'заявки изменились')
+        self.booking.refresh_from_db()
+        self.assertEqual(self.booking.status, 'new')
+
+    def test_invalid_selection(self):
+        self.client.force_login(self.admin)
+        other = Tour.objects.exclude(pk=self.tour.pk).first()
+        for values in [{'tour': other.pk}, {'reason': '  '}, {'trips': []}, {'token': 'invalid'}]:
+            self.assertEqual(self.client.post(self.url, dict(self.data, **values)).status_code, 302)
+        self.assertTrue(self.tour.departures.get(pk=self.trips[0].pk).is_active)
+
+    def test_office_access(self):
+        self.client.force_login(self.visitor)
+        for key in ('countries', 'categories', 'bookings', 'dates', 'tours'):
+            url = f'/account/manage/{key}/'
+            self.assertEqual(self.client.get(url).status_code, 403)
+            self.assertEqual(self.client.post(url + 'add/').status_code, 403)
+        self.client.force_login(self.admin)
+        for key in ('countries', 'categories', 'bookings', 'dates', 'tours'):
+            url = f'/account/manage/{key}/'
+            self.assertEqual(self.client.get(url).status_code, 200)
+            if key != 'bookings':
+                self.assertEqual(self.client.get(url + 'add/').status_code, 200)
+
+    def test_cancel_one(self):
+        self.client.force_login(self.admin)
+        url = f'/account/manage/bookings/{self.booking.pk}/'
+        self.assertEqual(self.client.post(url, {'reason': '  '}).status_code, 200)
+        self.assertEqual(self.client.post(url, {'reason': 'Перенос'}).status_code, 302)
+        self.booking.refresh_from_db()
+        self.assertEqual(self.booking.cancellation_reason, 'Перенос')
+        self.assertEqual(self.booking.status, 'cancelled')
+        self.assertTrue(self.booking.trip.is_active)
+        self.assertEqual(self.booking.trip.occupied, 0)
+        self.assertEqual(self.client.post(url, {'reason': 'Повтор'}).status_code, 404)
+
+    def test_schedule_limits(self):
+        self.client.force_login(self.admin)
+        trip = self.trips[0]
+        url = f'/account/manage/dates/{trip.pk}/'
+        self.assertEqual(self.client.post(url, {'capacity': 1}).status_code, 200)
+        self.assertEqual(self.client.post(url, {'capacity': 3}).status_code, 302)
+        trip.refresh_from_db()
+        self.assertEqual(trip.capacity, 3)
+        data = {'tour': self.tour.pk, 'departure_date': trip.departure_date, 'capacity': 4}
+        self.assertEqual(self.client.post('/account/manage/dates/add/', data).status_code, 200)
+        data['departure_date'] += timedelta(days=200)
+        self.assertEqual(self.client.post('/account/manage/dates/add/', data).status_code, 302)
+
+    def test_create_tour(self):
+        self.client.force_login(self.admin)
+        values = model_to_dict(self.tour)
+        values['title'] = 'Новый тур'
+        response = self.client.post('/account/manage/tours/add/', values, follow=True)
+        self.assertContains(response, 'Тур создан')
+        self.assertTrue(Tour.objects.filter(title='Новый тур').exists())
+        created = Tour.objects.get(title=values['title'])
+        self.assertRedirects(response, f'/account/manage/dates/add/?tour={created.pk}')
+
+    def test_create_tour_without_schedule_access(self):
+        self.visitor.is_staff = True
+        self.visitor.save()
+        self.visitor.user_permissions.set(Permission.objects.filter(
+            codename__in=['view_tour', 'add_tour', 'view_tourdate']))
+        self.client.force_login(self.visitor)
+        values = model_to_dict(self.tour)
+        values['title'] = 'Тур без расписания'
+        response = self.client.post('/account/manage/tours/add/', values, follow=True)
+        self.assertRedirects(response, '/account/manage/tours/')
+        self.assertContains(response, 'Тур создан')
+        self.assertEqual(Tour.objects.filter(title=values['title']).count(), 1)
+        self.assertEqual(self.client.get('/account/manage/dates/add/').status_code, 403)
+
+    def test_office_search_cyrillic_and_literal_text(self):
+        self.client.force_login(self.admin)
+        self.booking.name = 'Анна (тест)'
+        self.booking.save()
+        for section, term, expected in [
+            ('bookings', 'аННа (', self.booking.pk),
+            ('bookings', self.tour.title.upper(), self.booking.pk),
+            ('dates', self.tour.title.lower(), self.trips[0].pk),
+            ('countries', self.tour.country.name.upper(), self.tour.country_id),
+            ('categories', self.tour.category.name.lower(), self.tour.category_id),
+            ('tours', 'сафари', self.tour.pk),
+        ]:
+            with self.subTest(section=section, term=term):
+                result = self.client.get(f'/account/manage/{section}/', {'q': term})
+                self.assertIn(expected, [item.pk for item in result.context['page']])
+        result = self.client.get('/account/manage/tours/', {'q': '.*'})
+        self.assertEqual(result.context['page'].paginator.count, 0)

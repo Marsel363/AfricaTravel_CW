@@ -53,7 +53,7 @@
                 {% endwith %}
                 {% if user.is_authenticated %}
                     <a class="nav-link gap-2" href="{% url 'account' %}" title="Личный кабинет">
-                        <span class="travel-avatar" data-icon="{{ user.profile.avatar|default:1 }}" aria-hidden="true"></span>
+                        <span class="travel-avatar" data-icon="{% if user.is_superuser %}admin{% else %}{{ user.profile.avatar|default:1 }}{% endif %}" aria-hidden="true"></span>
                         <span class="account-name">{{ user.first_name|default:user.username }}</span>
                     </a>
                 {% else %}
