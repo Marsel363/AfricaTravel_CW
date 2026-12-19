@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="833" viewBox="0 0 1480 833"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#516a7b"/></marker></defs>
+<rect x="0" y="0" width="1480" height="833" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="32" y="49" font-family="Arial" font-size="34" font-weight="700" text-anchor="start" fill="#183449">AfricaTravel   /   Оформление заявки</text>
+<text x="1448" y="46" font-family="Arial" font-size="20" font-weight="700" text-anchor="end" fill="#aa481d">Взаимодействие компонентов</text>
+<rect x="31" y="92" width="278" height="62" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="170" y="132" font-family="Arial" font-size="26" font-weight="700" text-anchor="middle" fill="white">Турист</text>
+<path d="M170 154V727" stroke="#adbfca" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="411" y="92" width="278" height="62" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="550" y="132" font-family="Arial" font-size="26" font-weight="700" text-anchor="middle" fill="white">Браузер</text>
+<path d="M550 154V727" stroke="#adbfca" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="791" y="92" width="278" height="62" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="930" y="132" font-family="Arial" font-size="26" font-weight="700" text-anchor="middle" fill="white">Сервер Django</text>
+<path d="M930 154V727" stroke="#adbfca" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="1171" y="92" width="278" height="62" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1310" y="132" font-family="Arial" font-size="26" font-weight="700" text-anchor="middle" fill="white">База SQLite</text>
+<path d="M1310 154V727" stroke="#adbfca" stroke-width="2" stroke-dasharray="7 6"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="170,213 550,213" marker-end="url(#end)"/>
+<text x="360.0" y="200" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">Выбор даты и числа туристов</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="550,276 930,276" marker-end="url(#end)"/>
+<text x="740.0" y="263" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">POST /api/bookings/</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="930,339 1310,339" marker-end="url(#end)"/>
+<text x="1120.0" y="326" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">Запрос выезда и занятых мест</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1310,402 930,402" marker-end="url(#end)"/>
+<text x="1120.0" y="389" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">Вместимость и число занятых мест</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="930,530 1310,530" marker-end="url(#end)"/>
+<text x="1120.0" y="517" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">Сохранение заявки и суммы</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1310,593 930,593" marker-end="url(#end)"/>
+<text x="1120.0" y="580" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">Подтверждение записи</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="930,656 550,656" marker-end="url(#end)"/>
+<text x="740.0" y="643" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">Ответ 201 с данными заявки</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="550,719 170,719" marker-end="url(#end)"/>
+<text x="360.0" y="706" font-family="Arial" font-size="20" font-weight="400" text-anchor="middle" fill="#183449">Подтверждение на экране</text>
+<rect x="642" y="419" width="576" height="54" rx="10" fill="#fff2e4" stroke="none" stroke-width="2"/>
+<text x="930" y="454" font-family="Arial" font-size="22" font-weight="700" text-anchor="middle" fill="#aa481d">Проверка свободных мест и расчёт стоимости</text>
+<text x="740" y="785" font-family="Arial" font-size="23" font-weight="400" text-anchor="middle" fill="#183449">Если мест недостаточно, сервер отклоняет заявку, а сайт показывает доступное количество мест.</text>
+</svg>

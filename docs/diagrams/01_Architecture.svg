@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="877" viewBox="0 0 1480 877"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#516a7b"/></marker></defs>
+<rect x="0" y="0" width="1480" height="877" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="32" y="49" font-family="Arial" font-size="34" font-weight="700" text-anchor="start" fill="#183449">AfricaTravel   /   Архитектура приложения</text>
+<text x="1448" y="46" font-family="Arial" font-size="20" font-weight="700" text-anchor="end" fill="#aa481d">Клиент-серверная модель</text>
+<rect x="32" y="87" width="440" height="124" rx="10" fill="#f3f8f7" stroke="#bdcfd5" stroke-width="2"/>
+<text x="50" y="121" font-family="Arial" font-size="24" font-weight="700" text-anchor="start" fill="#08685f">Посетитель и турист</text>
+<text x="50" y="157" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Поиск тура, календарь, избранное</text>
+<text x="50" y="185" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Профиль и оформление заявки</text>
+<rect x="520" y="87" width="440" height="124" rx="10" fill="#f1f5f8" stroke="#bdcfd5" stroke-width="2"/>
+<text x="538" y="121" font-family="Arial" font-size="24" font-weight="700" text-anchor="start" fill="#183449">Браузер  /  HTML, CSS, JS</text>
+<text x="538" y="157" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Tabler, app.js, explore.js</text>
+<text x="538" y="185" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Формы, Fetch API, обновление DOM</text>
+<rect x="1008" y="87" width="440" height="124" rx="10" fill="#f3f8f7" stroke="#bdcfd5" stroke-width="2"/>
+<text x="1026" y="121" font-family="Arial" font-size="24" font-weight="700" text-anchor="start" fill="#08685f">Сотрудник и администратор</text>
+<text x="1026" y="157" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Кабинет агентства и Django Admin</text>
+<text x="1026" y="185" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Туры, расписание, отмена заявок</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="472,149 520,149" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1008,149 960,149" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="580,211 580,291" marker-end="url(#end)"/>
+<text x="557" y="257" font-family="Arial" font-size="20" font-weight="400" text-anchor="end" fill="#183449">HTTP  •  GET и POST, данные формы, cookie</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="900,291 900,211" marker-end="url(#end)"/>
+<text x="924" y="257" font-family="Arial" font-size="20" font-weight="400" text-anchor="start" fill="#183449">Ответ  •  HTML, JSON или перенаправление</text>
+<rect x="32" y="291" width="1416" height="72" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="740" y="336" font-family="Arial" font-size="25" font-weight="700" text-anchor="middle" fill="white">Django   /   Маршрутизация URL, сессии, аутентификация и защита CSRF</text>
+<rect x="32" y="415" width="440" height="124" rx="10" fill="#f3f8f7" stroke="#bdcfd5" stroke-width="2"/>
+<text x="50" y="449" font-family="Arial" font-size="24" font-weight="700" text-anchor="start" fill="#08685f">Страницы и каталог</text>
+<text x="50" y="485" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">views.py, explore_api.py</text>
+<text x="50" y="513" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Шаблоны Django и API туров</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="240,363 240,415" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="240,539 240,591" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="264,415 264,363" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="264,591 264,539" marker-end="url(#end)"/>
+<rect x="520" y="415" width="440" height="124" rx="10" fill="#f3f8f7" stroke="#bdcfd5" stroke-width="2"/>
+<text x="538" y="449" font-family="Arial" font-size="24" font-weight="700" text-anchor="start" fill="#08685f">Аккаунты и заявки</text>
+<text x="538" y="485" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">accounts.py, views.py, forms.py</text>
+<text x="538" y="513" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Профиль, избранное, проверка мест</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="728,363 728,415" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="728,539 728,591" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="752,415 752,363" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="752,591 752,539" marker-end="url(#end)"/>
+<rect x="1008" y="415" width="440" height="124" rx="10" fill="#f3f8f7" stroke="#bdcfd5" stroke-width="2"/>
+<text x="1026" y="449" font-family="Arial" font-size="24" font-weight="700" text-anchor="start" fill="#08685f">Управление агентством</text>
+<text x="1026" y="485" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">office.py, departures.py, admin.py</text>
+<text x="1026" y="513" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">Проверка прав и отмена выездов</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1216,363 1216,415" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1216,539 1216,591" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1240,415 1240,363" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1240,591 1240,539" marker-end="url(#end)"/>
+<rect x="32" y="591" width="1416" height="77" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="740" y="639" font-family="Arial" font-size="25" font-weight="700" text-anchor="middle" fill="white">Django ORM   /   Модели приложения и Django, запросы и транзакции</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="620,668 620,735" marker-end="url(#end)"/>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="860,735 860,668" marker-end="url(#end)"/>
+<text x="590" y="709" font-family="Arial" font-size="20" font-weight="400" text-anchor="end" fill="#183449">SQL-запросы</text>
+<text x="885" y="709" font-family="Arial" font-size="20" font-weight="400" text-anchor="start" fill="#183449">Результаты запросов</text>
+<rect x="32" y="735" width="1416" height="110" rx="10" fill="#fff6ec" stroke="#dfb494" stroke-width="2"/>
+<text x="740" y="778" font-family="Arial" font-size="27" font-weight="700" text-anchor="middle" fill="#aa481d">SQLite   /   db.sqlite3</text>
+<text x="740" y="817" font-family="Arial" font-size="21" font-weight="400" text-anchor="middle" fill="#183449">Туры, страны, категории, выезды, заявки, профили, избранное, учётные записи и служебные данные Django</text>
+</svg>

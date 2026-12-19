@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2174" height="1132" viewBox="0 0 2174 1132"><defs><marker id="end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#516a7b"/></marker></defs>
+<rect x="0" y="0" width="2174" height="1132" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<text x="32" y="49" font-family="Arial" font-size="34" font-weight="700" text-anchor="start" fill="#183449">AfricaTravel   /   Полная ER-диаграмма</text>
+<text x="2142" y="46" font-family="Arial" font-size="20" font-weight="700" text-anchor="end" fill="#aa481d">SQLite   •   17 таблиц</text>
+<rect x="32" y="85" width="350" height="158" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="32" y="85" width="350" height="42" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<rect x="32" y="109" width="350" height="18" rx="0" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="46" y="113" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">travel_country</text>
+<text x="42" y="150" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="86" y="150" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="370" y="150" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="42" y="176" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">U</text>
+<text x="86" y="176" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">name</text>
+<text x="370" y="176" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(80)</text>
+<text x="42" y="202" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">U</text>
+<text x="86" y="202" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">slug</text>
+<text x="370" y="202" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(50)</text>
+<text x="42" y="228" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="228" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">description</text>
+<text x="370" y="228" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">text</text>
+<rect x="32" y="291" width="350" height="132" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="32" y="291" width="350" height="42" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<rect x="32" y="315" width="350" height="18" rx="0" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="46" y="319" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">travel_category</text>
+<text x="42" y="356" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="86" y="356" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="370" y="356" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="42" y="382" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">U</text>
+<text x="86" y="382" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">name</text>
+<text x="370" y="382" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(80)</text>
+<text x="42" y="408" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">U</text>
+<text x="86" y="408" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">slug</text>
+<text x="370" y="408" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(20)</text>
+<rect x="32" y="505" width="350" height="314" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="32" y="505" width="350" height="42" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<rect x="32" y="529" width="350" height="18" rx="0" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="46" y="533" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">travel_tour</text>
+<text x="42" y="570" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="86" y="570" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="370" y="570" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="42" y="596" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="596" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">title</text>
+<text x="370" y="596" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(160)</text>
+<text x="42" y="622" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="622" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">description</text>
+<text x="370" y="622" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">text</text>
+<text x="42" y="648" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="648" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">duration</text>
+<text x="370" y="648" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int16+</text>
+<text x="42" y="674" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="674" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">price</text>
+<text x="370" y="674" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer+</text>
+<text x="42" y="700" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="700" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">image</text>
+<text x="370" y="700" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(200)</text>
+<text x="42" y="726" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="726" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">included</text>
+<text x="370" y="726" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">text</text>
+<text x="42" y="752" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="86" y="752" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">source_url</text>
+<text x="370" y="752" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(200)</text>
+<text x="42" y="778" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="86" y="778" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">country_id</text>
+<text x="370" y="778" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int64</text>
+<text x="42" y="804" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="86" y="804" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">category_id</text>
+<text x="370" y="804" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int64</text>
+<rect x="472" y="86" width="350" height="184" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="472" y="86" width="350" height="42" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<rect x="472" y="110" width="350" height="18" rx="0" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="486" y="114" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">travel_favorite</text>
+<text x="482" y="151" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="526" y="151" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="810" y="151" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="482" y="177" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="177" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">owner?</text>
+<text x="810" y="177" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(32)</text>
+<text x="482" y="203" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="203" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">created_at</text>
+<text x="810" y="203" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">datetime</text>
+<text x="482" y="229" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="526" y="229" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">tour_id</text>
+<text x="810" y="229" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int64</text>
+<text x="482" y="255" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="526" y="255" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">user_id?</text>
+<text x="810" y="255" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<rect x="472" y="390" width="350" height="210" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="472" y="390" width="350" height="42" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<rect x="472" y="414" width="350" height="18" rx="0" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="486" y="418" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">travel_tourdate</text>
+<text x="482" y="455" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="526" y="455" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="810" y="455" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="482" y="481" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="481" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">departure_date</text>
+<text x="810" y="481" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">date</text>
+<text x="482" y="507" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="507" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">capacity</text>
+<text x="810" y="507" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int16+</text>
+<text x="482" y="533" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="533" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">is_active</text>
+<text x="810" y="533" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">bool</text>
+<text x="482" y="559" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="526" y="559" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">tour_id</text>
+<text x="810" y="559" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int64</text>
+<text x="482" y="585" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="585" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">closure_reason</text>
+<text x="810" y="585" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(400)</text>
+<rect x="472" y="682" width="350" height="366" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="472" y="682" width="350" height="42" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<rect x="472" y="706" width="350" height="18" rx="0" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="486" y="710" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">travel_booking</text>
+<text x="482" y="747" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="526" y="747" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="810" y="747" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="482" y="773" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="773" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">owner?</text>
+<text x="810" y="773" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(32)</text>
+<text x="482" y="799" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="799" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">name</text>
+<text x="810" y="799" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(80)</text>
+<text x="482" y="825" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="825" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">email</text>
+<text x="810" y="825" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(254)</text>
+<text x="482" y="851" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="851" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">travelers</text>
+<text x="810" y="851" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int16+</text>
+<text x="482" y="877" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="877" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">total</text>
+<text x="810" y="877" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer+</text>
+<text x="482" y="903" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="903" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">status</text>
+<text x="810" y="903" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(20)</text>
+<text x="482" y="929" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="929" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">created_at</text>
+<text x="810" y="929" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">datetime</text>
+<text x="482" y="955" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="526" y="955" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">trip_id</text>
+<text x="810" y="955" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int64</text>
+<text x="482" y="981" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="981" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">end_date</text>
+<text x="810" y="981" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">date</text>
+<text x="482" y="1007" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="526" y="1007" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">user_id?</text>
+<text x="810" y="1007" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="482" y="1033" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="526" y="1033" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">cancellation_reason</text>
+<text x="810" y="1033" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(400)</text>
+<rect x="912" y="85" width="350" height="340" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="912" y="85" width="350" height="42" rx="10" fill="#aa481d" stroke="none" stroke-width="2"/>
+<rect x="912" y="109" width="350" height="18" rx="0" fill="#aa481d" stroke="none" stroke-width="2"/>
+<text x="926" y="113" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">auth_user</text>
+<text x="922" y="150" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d">PK</text>
+<text x="966" y="150" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="1250" y="150" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="922" y="176" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="176" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">password</text>
+<text x="1250" y="176" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(128)</text>
+<text x="922" y="202" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="202" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">last_login?</text>
+<text x="1250" y="202" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">datetime</text>
+<text x="922" y="228" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="228" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">is_superuser</text>
+<text x="1250" y="228" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">bool</text>
+<text x="922" y="254" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d">U</text>
+<text x="966" y="254" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">username</text>
+<text x="1250" y="254" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(150)</text>
+<text x="922" y="280" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="280" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">last_name</text>
+<text x="1250" y="280" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(150)</text>
+<text x="922" y="306" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="306" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">email</text>
+<text x="1250" y="306" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(254)</text>
+<text x="922" y="332" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="332" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">is_staff</text>
+<text x="1250" y="332" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">bool</text>
+<text x="922" y="358" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="358" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">is_active</text>
+<text x="1250" y="358" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">bool</text>
+<text x="922" y="384" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="384" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">date_joined</text>
+<text x="1250" y="384" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">datetime</text>
+<text x="922" y="410" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#aa481d"></text>
+<text x="966" y="410" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">first_name</text>
+<text x="1250" y="410" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(150)</text>
+<rect x="912" y="530" width="350" height="132" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="912" y="530" width="350" height="42" rx="10" fill="#08685f" stroke="none" stroke-width="2"/>
+<rect x="912" y="554" width="350" height="18" rx="0" fill="#08685f" stroke="none" stroke-width="2"/>
+<text x="926" y="558" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">travel_profile</text>
+<text x="922" y="595" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="966" y="595" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="1250" y="595" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="922" y="621" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f"></text>
+<text x="966" y="621" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">avatar</text>
+<text x="1250" y="621" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int16+</text>
+<text x="922" y="647" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#08685f">FK U</text>
+<text x="966" y="647" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">user_id</text>
+<text x="1250" y="647" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="207,423 207,505"/>
+<text x="215" y="440" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">1</text>
+<text x="215" y="499" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="32,165 8,165 8,620 32,620"/>
+<text x="14" y="157" font-family="Arial" font-size="15" font-weight="400" text-anchor="start" fill="#183449">1</text>
+<text x="4" y="611" font-family="Arial" font-size="13" font-weight="400" text-anchor="start" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="382,540 407,540 407,230 472,230"/>
+<text x="402" y="534" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">1</text>
+<text x="451" y="224" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="382,666 445,666 445,557 472,557"/>
+<text x="402" y="660" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">1</text>
+<text x="451" y="551" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="912,180 867,180 867,255 822,255"/>
+<text x="892" y="174" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..1</text>
+<text x="843" y="249" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="912,350 867,350 867,1007 822,1007"/>
+<text x="892" y="344" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..1</text>
+<text x="843" y="1001" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1087,425 1087,530"/>
+<text x="1095" y="442" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">1</text>
+<text x="1095" y="524" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">0..1</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="647,600 647,682"/>
+<text x="655" y="617" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">1</text>
+<text x="655" y="676" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">0..*</text>
+<rect x="1352" y="85" width="350" height="132" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="1352" y="85" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="1352" y="109" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1366" y="113" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">auth_user_groups</text>
+<text x="1362" y="150" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="1406" y="150" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="1690" y="150" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1362" y="176" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1406" y="176" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">user_id</text>
+<text x="1690" y="176" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1362" y="202" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1406" y="202" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">group_id</text>
+<text x="1690" y="202" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<rect x="1792" y="85" width="350" height="106" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="1792" y="85" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="1792" y="109" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1806" y="113" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">auth_group</text>
+<text x="1802" y="150" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="1846" y="150" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="2130" y="150" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1802" y="176" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">U</text>
+<text x="1846" y="176" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">name</text>
+<text x="2130" y="176" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(150)</text>
+<rect x="1792" y="247" width="350" height="132" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="1792" y="247" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="1792" y="271" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1806" y="275" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">auth_group_permissions</text>
+<text x="1802" y="312" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="1846" y="312" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="2130" y="312" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1802" y="338" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1846" y="338" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">group_id</text>
+<text x="2130" y="338" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1802" y="364" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1846" y="364" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">permission_id</text>
+<text x="2130" y="364" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<rect x="1352" y="420" width="350" height="132" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="1352" y="420" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="1352" y="444" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1366" y="448" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">auth_user_user_permissions</text>
+<text x="1362" y="485" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="1406" y="485" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="1690" y="485" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1362" y="511" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1406" y="511" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">user_id</text>
+<text x="1690" y="511" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1362" y="537" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1406" y="537" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">permission_id</text>
+<text x="1690" y="537" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<rect x="1792" y="445" width="350" height="158" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="1792" y="445" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="1792" y="469" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1806" y="473" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">auth_permission</text>
+<text x="1802" y="510" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="1846" y="510" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="2130" y="510" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1802" y="536" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1846" y="536" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">content_type_id</text>
+<text x="2130" y="536" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1802" y="562" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1846" y="562" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">codename</text>
+<text x="2130" y="562" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(100)</text>
+<text x="1802" y="588" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1846" y="588" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">name</text>
+<text x="2130" y="588" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(255)</text>
+<rect x="1352" y="700" width="350" height="262" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="1352" y="700" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="1352" y="724" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1366" y="728" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">django_admin_log</text>
+<text x="1362" y="765" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="1406" y="765" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="1690" y="765" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1362" y="791" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1406" y="791" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">object_id?</text>
+<text x="1690" y="791" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">text</text>
+<text x="1362" y="817" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1406" y="817" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">object_repr</text>
+<text x="1690" y="817" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(200)</text>
+<text x="1362" y="843" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1406" y="843" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">action_flag</text>
+<text x="1690" y="843" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">int16+</text>
+<text x="1362" y="869" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1406" y="869" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">change_message</text>
+<text x="1690" y="869" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">text</text>
+<text x="1362" y="895" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1406" y="895" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">content_type_id?</text>
+<text x="1690" y="895" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1362" y="921" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">FK</text>
+<text x="1406" y="921" font-family="Arial" font-size="18" font-weight="700" text-anchor="start" fill="#183449">user_id</text>
+<text x="1690" y="921" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1362" y="947" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1406" y="947" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">action_time</text>
+<text x="1690" y="947" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">datetime</text>
+<rect x="1792" y="763" width="350" height="132" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="1792" y="763" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="1792" y="787" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="1806" y="791" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">django_content_type</text>
+<text x="1802" y="828" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="1846" y="828" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="2130" y="828" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="1802" y="854" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1846" y="854" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">app_label</text>
+<text x="2130" y="854" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(100)</text>
+<text x="1802" y="880" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="1846" y="880" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">model</text>
+<text x="2130" y="880" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(100)</text>
+<rect x="912" y="745" width="350" height="132" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="912" y="745" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="912" y="769" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="926" y="773" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">django_session</text>
+<text x="922" y="810" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="966" y="810" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">session_key</text>
+<text x="1250" y="810" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(40)</text>
+<text x="922" y="836" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="966" y="836" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">session_data</text>
+<text x="1250" y="836" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">text</text>
+<text x="922" y="862" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="966" y="862" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">expire_date</text>
+<text x="1250" y="862" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">datetime</text>
+<rect x="32" y="891" width="350" height="158" rx="10" fill="white" stroke="#b7c8cf" stroke-width="2"/>
+<rect x="32" y="891" width="350" height="42" rx="10" fill="#183449" stroke="none" stroke-width="2"/>
+<rect x="32" y="915" width="350" height="18" rx="0" fill="#183449" stroke="none" stroke-width="2"/>
+<text x="46" y="919" font-family="Arial" font-size="21" font-weight="700" text-anchor="start" fill="white">django_migrations</text>
+<text x="42" y="956" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449">PK</text>
+<text x="86" y="956" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">id</text>
+<text x="370" y="956" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">integer</text>
+<text x="42" y="982" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="86" y="982" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">app</text>
+<text x="370" y="982" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(255)</text>
+<text x="42" y="1008" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="86" y="1008" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">name</text>
+<text x="370" y="1008" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">str(255)</text>
+<text x="42" y="1034" font-family="Arial" font-size="15" font-weight="700" text-anchor="start" fill="#183449"></text>
+<text x="86" y="1034" font-family="Arial" font-size="18" font-weight="400" text-anchor="start" fill="#183449">applied</text>
+<text x="370" y="1034" font-family="Arial" font-size="15" font-weight="400" text-anchor="end" fill="#425968">datetime</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1262,155 1307,155 1307,175 1352,175"/>
+<text x="1282" y="149" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">1</text>
+<text x="1331" y="169" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1792,132 1747,132 1747,200 1702,200"/>
+<text x="1772" y="126" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">1</text>
+<text x="1723" y="194" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1967,191 1967,247"/>
+<text x="1975" y="208" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">1</text>
+<text x="1975" y="241" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1967,379 1967,445"/>
+<text x="1976" y="399" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">0..*</text>
+<text x="1976" y="437" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">1</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1262,305 1324,305 1324,510 1352,510"/>
+<text x="1282" y="299" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">1</text>
+<text x="1331" y="504" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1792,550 1747,550 1747,530 1702,530"/>
+<text x="1772" y="544" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">1</text>
+<text x="1723" y="524" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1262,378 1283,378 1283,920 1352,920"/>
+<text x="1282" y="372" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">1</text>
+<text x="1331" y="914" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1792,810 1747,810 1747,895 1702,895"/>
+<text x="1772" y="804" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..1</text>
+<text x="1723" y="889" font-family="Arial" font-size="16" font-weight="700" text-anchor="middle" fill="#183449">0..*</text>
+<polyline fill="none" stroke="#516a7b" stroke-width="2.6" stroke-linejoin="round" points="1967,603 1967,763"/>
+<text x="1976" y="625" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">0..*</text>
+<text x="1976" y="755" font-family="Arial" font-size="16" font-weight="700" text-anchor="start" fill="#183449">1</text>
+<rect x="32" y="1060" width="2110" height="54" rx="10" fill="#eef4f6" stroke="none" stroke-width="2"/>
+<text x="50" y="1095" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" fill="#08685f">PK</text>
+<text x="84" y="1095" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">— первичный ключ</text>
+<text x="299" y="1095" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" fill="#08685f">FK</text>
+<text x="333" y="1095" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">— внешний ключ</text>
+<text x="534" y="1095" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" fill="#08685f">U</text>
+<text x="568" y="1095" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">— уникальное поле</text>
+<text x="771" y="1095" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" fill="#08685f">?</text>
+<text x="805" y="1095" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">— допустим NULL</text>
+<text x="991" y="1095" font-family="Arial" font-size="20" font-weight="700" text-anchor="start" fill="#08685f">+</text>
+<text x="1025" y="1095" font-family="Arial" font-size="19" font-weight="400" text-anchor="start" fill="#183449">— число от нуля</text>
+</svg>
