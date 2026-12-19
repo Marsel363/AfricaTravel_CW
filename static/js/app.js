@@ -218,13 +218,17 @@
         const dayFormat = new Intl.DateTimeFormat('ru-RU', {
             day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
         });
-        let month = (dates.find(date => date.checked) ?? dates[0]).value.slice(0, 7);
+        const initial = dates.find(date => date.checked) ?? dates.find(date => !date.disabled) ?? dates[0];
+        let month = initial.value.slice(0, 7);
+        let needsDate = Boolean($('#departure-warning'));
 
         function showSelection() {
             const selected = dates.find(date => date.checked);
             selection.hidden = false;
             if (!selected) {
-                selection.textContent = 'В этом месяце нет свободных выездов.';
+                selection.textContent = dates.some(date => !date.disabled && date.value.startsWith(month))
+                    ? 'Выберите день выезда.'
+                    : 'В этом месяце нет свободных выездов.';
                 return;
             }
             selection.textContent = selected.dataset.period +
@@ -263,6 +267,7 @@
                     cell.setAttribute('aria-label', dayFormat.format(new Date(key)) + '. ' + status);
                     if (!departure.disabled) {
                         cell.addEventListener('click', () => {
+                            needsDate = false;
                             departure.checked = true;
                             showSelection();
                             departure.dispatchEvent(new Event('change', { bubbles: true }));
@@ -281,7 +286,7 @@
                 month = date.toISOString().slice(0, 7);
                 const firstAvailable = dates.find(item => !item.disabled && item.value.startsWith(month));
                 for (const item of dates)
-                    item.checked = item === firstAvailable;
+                    item.checked = !needsDate && item === firstAvailable;
                 renderMonth();
                 tripDates.dispatchEvent(new Event('change', { bubbles: true }));
                 if (button.disabled)
@@ -302,18 +307,29 @@
         function updateLimits() {
             const selected = $('[name=departure]:checked', form);
             count.disabled = !selected;
-            $('button[type=submit]', form).disabled = !selected || submitting;
+            const warning = $('#capacity-warning', form);
+            const submit = $('button[type=submit]', form);
+            warning.hidden = true;
+            submit.disabled = true;
             if (!selected) {
                 $('#minus').disabled = true;
                 $('#plus').disabled = true;
                 $('#quote-total').textContent = '—';
                 return;
             }
+            const unavailable = $('#departure-warning');
+            if (unavailable) unavailable.hidden = true;
             count.max = Math.min(10, Number(selected.dataset.free));
+            submit.disabled = submitting || !count.validity.valid;
+            if (count.validity.rangeOverflow && Number(selected.dataset.free) < 10) {
+                warning.textContent = 'На эту дату осталось ' + selected.dataset.seats +
+                    '. Уменьшите число туристов или выберите другую дату.';
+                warning.hidden = false;
+            }
             $('#minus').disabled = count.valueAsNumber <= 1;
             $('#plus').disabled = count.valueAsNumber >= Number(count.max);
             if (!count.validity.valid)
-                $('#quote-total').textContent = count.max === '1' ? 'Только 1 турист' : 'От 1 до ' + count.max + ' туристов';
+                $('#quote-total').textContent = warning.hidden ? 'От 1 до ' + count.max + ' туристов' : '—';
         }
 
         updateLimits();
@@ -338,10 +354,14 @@
                 quote();
         }
 
+        if (count.valueAsNumber > 1) recalculate();
         count.addEventListener('input', recalculate);
         tripDates.addEventListener('change', recalculate);
         $('#minus').addEventListener('click', () => {
-            count.stepDown();
+            if (count.validity.rangeOverflow)
+                count.value = count.max;
+            else
+                count.stepDown();
             recalculate();
         });
         $('#plus').addEventListener('click', () => {
@@ -355,6 +375,14 @@
             if (submitting || count.disabled || !form.reportValidity())
                 return;
 
+            if (form.dataset.login) {
+                const trip = new URL(location.href);
+                trip.searchParams.set('departure', form.elements.departure.value);
+                trip.searchParams.set('travelers', count.value);
+                location.assign(form.dataset.login + '?next=' +
+                    encodeURIComponent(trip.pathname + trip.search + '#schedule'));
+                return;
+            }
             submitting = true;
             updateLimits();
 

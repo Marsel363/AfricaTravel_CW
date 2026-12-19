@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — Africa Travel{% endblock %}
+{% block content %}
+<section class="card account-layout">
+    <div class="account-cover" aria-hidden="true"></div>
+    <div class="account-content">
+        <h1 class="mb-4">{{ title }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                {% if field.name == 'avatar' %}
+                    <fieldset class="mb-4">
+                        <legend class="form-label">Выберите аватар</legend>
+                        <div class="avatar-options">
+                            {% for choice in field %}
+                                <label title="{{ choice.choice_label }}">
+                                    {{ choice.tag }}
+                                    <span class="travel-avatar" data-icon="{{ choice.data.value }}" aria-hidden="true"></span>
+                                    <span class="visually-hidden">{{ choice.choice_label }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                        {{ field.errors }}
+                    </fieldset>
+                {% else %}
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {{ field.errors }}
+                        {% if field.help_text %}<div class="form-hint" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <button type="submit" class="btn btn-primary w-100 mt-2">{{ action }}</button>
+        </form>
+        <div class="mt-4 text-center">
+        {% if user.is_authenticated %}
+            <a href="{% url 'account' %}">Вернуться в личный кабинет</a>
+        {% elif request.resolver_match.url_name == 'login' %}
+            Впервые здесь? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">Зарегистрироваться</a>
+        {% else %}
+            Уже есть аккаунт? <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode:'' }}{% endif %}">Войти</a>
+        {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

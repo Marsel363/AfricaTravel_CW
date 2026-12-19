@@ -39,7 +39,7 @@ class TourAdmin(admin.ModelAdmin):
 class BookingAdmin(admin.ModelAdmin):
     list_display = ['id', 'name', 'trip', 'end_date', 'travelers', 'total', 'status']
     list_select_related = ('trip__tour',)
-    readonly_fields = ('name', 'email', 'trip', 'end_date', 'travelers', 'total', 'created_at')
+    readonly_fields = ('user', 'name', 'email', 'trip', 'end_date', 'travelers', 'total', 'created_at')
     exclude = ('owner',)
 
     def has_add_permission(self, request):

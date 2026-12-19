@@ -1,5 +1,10 @@
-{% if chosen %}
-<form id="booking-form">
+{% if departure_unavailable %}
+    <div class="alert alert-warning" id="departure-warning" role="alert">
+        Выбранный выезд больше недоступен.{% if has_departures %} Выберите другую дату в календаре.{% endif %}
+    </div>
+{% endif %}
+{% if has_departures %}
+<form id="booking-form" {% if not user.is_authenticated %}data-login="{% url 'login' %}"{% endif %}>
     {% csrf_token %}
     <input type="hidden" name="tour" value="{{ tour.pk }}">
 {% endif %}
@@ -42,13 +47,19 @@
     </fieldset>
 {% endif %}
 
-{% if chosen %}
+{% if has_departures %}
+    <div id="capacity-warning" class="alert alert-warning" role="alert"
+         {% if not chosen or travelers <= chosen.available %}hidden{% endif %}>
+        {% if chosen and travelers > chosen.available %}
+            На эту дату осталось {{ chosen.available|free_seats }}. Уменьшите число туристов или выберите другую дату.
+        {% endif %}
+    </div>
     <div class="d-flex align-items-center justify-content-between mb-3">
         <label class="form-label mb-0" for="travelers">Туристов</label>
         <div class="input-group w-auto">
             <button type="button" class="btn" id="minus" aria-label="Убрать туриста">−</button>
             <input class="form-control text-center" type="number" id="travelers" name="travelers"
-                   min="1" max="10" value="1" required>
+                   min="1" max="10" value="{{ travelers }}" required>
             <button type="button" class="btn" id="plus" aria-label="Добавить туриста">+</button>
         </div>
     </div>
@@ -56,11 +67,12 @@
         <span>Итого</span>
         <strong id="quote-total" aria-live="polite">{{ tour.price|floatformat:"0g" }}&nbsp;₽</strong>
     </div>
+    {% if user.is_authenticated %}
     <label class="form-label" for="name">Ваше имя</label>
     <input
         class="form-control mb-3"
         id="name"
-        name="name"
+        name="name" value="{{ user.first_name }}"
         minlength="2"
         maxlength="80"
         autocomplete="name"
@@ -71,7 +83,7 @@
         class="form-control mb-3"
         id="email"
         type="email"
-        name="email"
+        name="email" value="{{ user.email }}"
         maxlength="254"
         autocomplete="email"
         required
@@ -82,7 +94,11 @@
     </label>
     <div id="booking-message" class="alert d-none" role="status" aria-live="polite"></div>
     <button class="btn btn-primary w-100" type="submit">Отправить заявку</button>
-    <p class="text-secondary small mt-2 mb-0">Заявка сохраняется в вашем браузерном сеансе. Оплата не требуется.</p>
+    <p class="text-secondary small mt-2 mb-0">Заявка сохранится в личном кабинете. Оплата не требуется.</p>
+    {% else %}
+    <button class="btn btn-primary w-100" type="submit">Войти для оформления заявки</button>
+    <p class="text-secondary small mt-2 mb-0">После входа или регистрации вы вернётесь к выбранной поездке.</p>
+    {% endif %}
 </form>
 {% else %}
     <p class="text-secondary">На ближайшие даты свободных мест нет.</p>

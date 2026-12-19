@@ -43,12 +43,22 @@
                         Избранное 
                         <span class="badge bg-orange-lt ms-1" data-favorite-count>{{ favorite_count }}</span>
                     </a>
+                    {% if user.is_authenticated %}
                     <a
                         class="nav-link {% if current == 'bookings' %}active{% endif %}"
                         href="{% url 'bookings' %}"
                     >Мои заявки</a>
+                    {% endif %}
                     <a class="nav-link {% if current == 'about' %}active{% endif %}" href="{% url 'about' %}">Контакты</a>
                 {% endwith %}
+                {% if user.is_authenticated %}
+                    <a class="nav-link gap-2" href="{% url 'account' %}" title="Личный кабинет">
+                        <span class="travel-avatar" data-icon="{{ user.profile.avatar|default:1 }}" aria-hidden="true"></span>
+                        <span class="account-name">{{ user.first_name|default:user.username }}</span>
+                    </a>
+                {% else %}
+                    <a class="btn btn-primary px-4" href="{% url 'login' %}">Войти</a>
+                {% endif %}
             </nav>
         </div>
     </div>

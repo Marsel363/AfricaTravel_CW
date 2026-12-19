@@ -58,13 +58,24 @@ class Tour(models.Model):
         return self.title
 
 
+class Profile(models.Model):
+    user = models.OneToOneField('auth.User', on_delete=models.CASCADE)
+    avatar = models.PositiveSmallIntegerField(default=1, choices=[
+        (1, 'Лев'), (2, 'Слон'), (3, 'Жираф'), (4, 'Носорог'), (5, 'Леопард'),
+    ])
+
+
 class Favorite(models.Model):
-    owner = models.CharField(max_length=32, db_index=True)
+    owner = models.CharField(max_length=32, db_index=True, null=True, blank=True)
+    user = models.ForeignKey('auth.User', on_delete=models.PROTECT, null=True, blank=True)
     tour = models.ForeignKey(Tour, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['owner', 'tour'], name='unique_favorite')]
+        constraints = [
+            models.UniqueConstraint(fields=['owner', 'tour'], name='unique_favorite'),
+            models.UniqueConstraint(fields=['user', 'tour'], name='unique_user_favorite'),
+        ]
 
 
 class TourDate(models.Model):
@@ -118,7 +129,8 @@ class TourDate(models.Model):
 
 
 class Booking(models.Model):
-    owner = models.CharField(max_length=32, db_index=True)
+    owner = models.CharField(max_length=32, db_index=True, null=True, blank=True)
+    user = models.ForeignKey('auth.User', on_delete=models.PROTECT, null=True, blank=True)
     trip = models.ForeignKey(TourDate, on_delete=models.PROTECT, related_name='bookings', verbose_name='Выезд')
     name = models.CharField('Имя', max_length=80)
     email = models.EmailField('Email')

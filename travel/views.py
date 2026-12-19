@@ -1,3 +1,5 @@
+from django.contrib.auth.decorators import login_required
+from .context import favorite_owner
 from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 from django.template.loader import render_to_string
@@ -11,14 +13,8 @@ from .templatetags.quantities import free_seats, travelers as travelers_label
 import re
 
 
-def owner(request):
-    if not request.session.session_key:
-        request.session.create()
-    return request.session.session_key
-
-
 def favorite_ids(request):
-    return set(Favorite.objects.filter(owner=owner(request)).values_list('tour_id', flat=True))
+    return set(Favorite.objects.filter(**favorite_owner(request)).values_list('tour_id', flat=True))
 
 
 @ensure_csrf_cookie
@@ -40,10 +36,19 @@ def detail(request, pk):
     tour = get_object_or_404(Tour.objects.select_related('country', 'category'), pk=pk)
     trips = list(TourDate.upcoming().filter(tour=tour).select_related('tour'))
     available = [trip for trip in trips if trip.available > 0]
-    month = request.GET.get('month')
-    chosen = next((trip for trip in available if trip.departure_date.strftime('%Y-%m') == month),
-                  available[0] if available else None)
+    requested = request.GET.get('departure')
+    if requested:
+        chosen = next((trip for trip in available if trip.departure_date.isoformat() == requested), None)
+    else:
+        month = request.GET.get('month')
+        chosen = next((trip for trip in available if trip.departure_date.strftime('%Y-%m') == month),
+                      available[0] if available else None)
+    count = request.GET.get('travelers', '1')
+    travelers = int(count) if count in {str(n) for n in range(1, 11)} else 1
     return render(request, 'travel/detail.html', {
+        'travelers': travelers,
+        'has_departures': bool(available),
+        'departure_unavailable': bool(requested and not chosen),
         'tour': tour, 'trips': trips, 'chosen': chosen,
         'favorite_ids': favorite_ids(request)
     })
@@ -56,8 +61,9 @@ def favorites(request):
 
 
 @ensure_csrf_cookie
+@login_required
 def bookings(request):
-    bookings = Booking.objects.select_related('trip__tour').filter(owner=owner(request))
+    bookings = Booking.objects.select_related('trip__tour').filter(user=request.user)
     groups = [
         ('new', 'Активные', [item for item in bookings if item.status == 'new']),
         ('cancelled', 'Отменённые', [item for item in bookings if item.status == 'cancelled']),
@@ -108,15 +114,15 @@ def api_tours(request):
 @require_POST
 def api_favorite(request, pk):
     tour = get_object_or_404(Tour, pk=pk)
-    key = owner(request)
+    key = favorite_owner(request)
     desired = request.POST.get('active')
     if desired not in ('0', '1'):
         return JsonResponse({'error': 'Укажите active 0 или 1.'}, status=400)
     if desired == '1':
-        Favorite.objects.get_or_create(owner=key, tour=tour)
+        Favorite.objects.get_or_create(**key, tour=tour)
     else:
-        Favorite.objects.filter(owner=key, tour=tour).delete()
-    return JsonResponse({'active': desired == '1', 'count': Favorite.objects.filter(owner=key).count()})
+        Favorite.objects.filter(**key, tour=tour).delete()
+    return JsonResponse({'active': desired == '1', 'count': Favorite.objects.filter(**key).count()})
 
 
 @require_POST
@@ -135,6 +141,8 @@ def api_quote(request):
 @require_POST
 @transaction.atomic
 def api_booking(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Войдите в аккаунт, чтобы управлять заявками.'}, status=401)
     form = BookingForm(request.POST)
     if not form.is_valid():
         return JsonResponse({'errors': form.errors.get_json_data()}, status=400)
@@ -150,7 +158,7 @@ def api_booking(request):
             if trip.available else 'Мест нет. Выберите другую дату.',
         }, status=409)
     booking.trip = trip
-    booking.owner = owner(request)
+    booking.user = request.user
     booking.total = form.cleaned_data['tour'].price * booking.travelers
     booking.save()
     return JsonResponse({
@@ -164,7 +172,9 @@ def api_booking(request):
 
 @require_POST
 def api_cancel(request, pk):
-    booking = get_object_or_404(Booking, pk=pk, owner=owner(request))
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Войдите в аккаунт, чтобы управлять заявками.'}, status=401)
+    booking = get_object_or_404(Booking, pk=pk, user=request.user)
     booking.status = 'cancelled'
     booking.save(update_fields=['status'])
     return JsonResponse({'status': 'cancelled', 'label': booking.get_status_display()})

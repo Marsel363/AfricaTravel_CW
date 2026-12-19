@@ -19,6 +19,11 @@ class TravelTests(TestCase):
     def catalog(self, **params):
         return self.client.get("/api/v1/tours/", params)
 
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.user = User.objects.create_user(username='anna@example.com', email='anna@example.com')
+        self.client.force_login(self.user)
+
     def book(self, **changes):
         data = {
             "tour": self.tour.pk, "travelers": 2, "name": "Анна",
@@ -137,7 +142,9 @@ class TravelTests(TestCase):
 
     def test_other_session_cannot_view_or_cancel(self):
         pk = self.book().json()["id"]
+        from django.contrib.auth.models import User
         other = Client()
+        other.force_login(User.objects.create_user(username='other'))
         self.assertNotContains(other.get("/bookings/"), "anna@example.com")
         self.assertEqual(other.post(f"/api/bookings/{pk}/cancel/").status_code, 404)
         self.assertEqual(Booking.objects.get(pk=pk).status, "new")
@@ -185,6 +192,35 @@ class TravelTests(TestCase):
         self.assertEqual(trip.available, 2)
         self.assertEqual(self.book().status_code, 201)
 
+    def test_return_to_closed_departure_requires_reselection(self):
+        trip = self.tour.departures.first()
+        trip.is_active = False
+        trip.save()
+        url = f'/tours/{self.tour.pk}/'
+        params = {'departure': trip.departure_date.isoformat(), 'travelers': 4}
+        response = self.client.get(url, params)
+        self.assertIsNone(response.context['chosen'])
+        self.assertContains(response, 'Выбранный выезд больше недоступен')
+        self.assertContains(response, 'id="booking-form"')
+        self.assertEqual(response.context['travelers'], 4)
+        self.tour.departures.update(is_active=False)
+        response = self.client.get(url, params)
+        self.assertNotContains(response, 'id="booking-form"')
+        self.assertContains(response, 'Выбранный выезд больше недоступен')
+
+    def test_return_preserves_party_size_if_availability_changes(self):
+        trip = self.tour.departures.last()
+        trip.capacity = 2
+        trip.save()
+        response = self.client.get(f'/tours/{self.tour.pk}/', {
+            'departure': trip.departure_date.isoformat(), 'travelers': 4,
+        })
+        self.assertEqual(response.context['chosen'], trip)
+        self.assertEqual(response.context['travelers'], 4)
+        self.assertContains(response, 'осталось 2 свободных места')
+        self.assertEqual(self.book(departure=trip.departure_date, travelers=4).status_code, 409)
+        self.assertFalse(Booking.objects.exists())
+
     def test_closed_departures(self):
         trip = self.tour.departures.first()
         self.tour.departures.update(is_active=False)
@@ -207,3 +243,68 @@ class TravelTests(TestCase):
         with self.assertRaises(ProtectedError):
             trip.delete()
         self.assertContains(self.client.get('/admin/travel/booking/'), self.tour.title)
+
+
+class AccountTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_data')
+        cls.tour = Tour.objects.first()
+        cls.credentials = {'email': 'anna@example.com', 'password': 'Safar1-Example-97'}
+
+    def register(self, **changes):
+        data = dict(first_name='Анна', avatar=4, email='Anna@Example.com',
+                    password1=self.credentials['password'], password2=self.credentials['password'])
+        return self.client.post('/register/', {**data, **changes})
+
+    def test_guest_access(self):
+        self.assertEqual(self.client.post('/api/bookings/').status_code, 401)
+        self.assertEqual(self.client.post('/api/bookings/1/cancel/').status_code, 401)
+        self.assertRedirects(self.client.get('/bookings/'), '/login/?next=/bookings/')
+        self.assertEqual(self.client.get('/account/').status_code, 302)
+        self.assertEqual(self.client.get('/logout/').status_code, 405)
+
+    def test_registration_validation(self):
+        from django.contrib.auth.models import User
+        for changes in [{'avatar': 6}, {'password2': 'wrong'}, {'email': 'invalid'},
+                        {'password1': '123', 'password2': '123'}]:
+            self.assertEqual(self.register(**changes).status_code, 200)
+        self.assertFalse(User.objects.exists())
+        self.register()
+        self.client.post('/logout/')
+        self.assertEqual(self.register(email='ANNA@example.com').status_code, 200)
+        self.assertEqual(User.objects.count(), 1)
+
+    def test_profile_and_password(self):
+        self.assertRedirects(self.register(), '/account/')
+        self.assertContains(self.client.get('/account/'), 'data-icon="4"')
+        self.assertContains(self.client.get(f'/tours/{self.tour.pk}/'), 'value="anna@example.com"')
+        self.assertRedirects(self.client.post('/account/edit/', {
+            'first_name': 'Мария', 'email': 'maria@example.com', 'avatar': 5}), '/account/')
+        new = 'Holiday-test-95!'
+        self.assertRedirects(self.client.post('/account/password/', {
+            'old_password': self.credentials['password'], 'new_password1': new, 'new_password2': new
+        }), '/account/')
+        self.assertContains(self.client.get('/account/'), 'Мария')
+        self.client.post('/logout/')
+        self.assertEqual(self.client.post('/login/', self.credentials).status_code, 200)
+        self.assertRedirects(self.client.post('/login/?next=//example.org/', {
+            'email': 'MARIA@example.com', 'password': new}), '/account/')
+
+    def test_guest_transfer_and_second_device(self):
+        url = f'/api/favorites/{self.tour.pk}/'
+        self.client.post(url, {'active': 1})
+        key = self.client.session.session_key
+        booking = Booking.objects.create(trip=self.tour.departures.first(), owner=key,
+                                         name='Анна', email='anna@example.com', travelers=1,
+                                         total=self.tour.price)
+        self.register()
+        booking.refresh_from_db()
+        self.assertIsNone(booking.owner)
+        self.assertEqual(booking.user.email, self.credentials['email'])
+        other = Client()
+        other.post(url, {'active': 1})
+        self.assertRedirects(other.post('/login/', self.credentials), '/account/')
+        self.assertEqual(Favorite.objects.count(), 1)
+        self.assertContains(other.get('/bookings/'), booking.email)
+        self.assertContains(other.get('/favorites/'), self.tour.title)

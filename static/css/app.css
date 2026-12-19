@@ -654,3 +654,80 @@ button.trip-calendar-day:disabled {
 @media (prefers-reduced-motion: no-preference) {
     .tour-track { scroll-behavior: smooth; }
 }
+
+/* Аккаунт путешественника */
+.upcoming-trip {
+    display: grid;
+    grid-template-columns: 128px 1fr auto;
+    align-items: center;
+    gap: 16px;
+}
+.upcoming-trip img { width: 128px; height: 88px; }
+@media (max-width: 575px) {
+    .upcoming-trip { grid-template-columns: 80px 1fr; gap: 12px; }
+    .upcoming-trip img { width: 80px; height: 72px; }
+    .upcoming-trip .btn { grid-column: 1 / -1; }
+}
+.account-layout {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    max-width: 880px;
+    margin: 2rem auto;
+    overflow: hidden;
+}
+.account-cover {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+}
+.account-cover::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    height: 100%;
+    aspect-ratio: 3;
+    /* Центр морды находится на 74,4% ширины панорамы. */
+    transform: translateX(-74.4%);
+    background: url('../images/leopard.png') center / cover;
+}
+.account-content { padding: clamp(22px, 4vw, 48px); }
+.account-content h1 { font-size: clamp(24px, 3vw, 32px); }
+.account-content .errorlist { margin: .5rem 0; padding: 0; list-style: none; color: var(--tblr-danger); }
+.account-content .form-hint ul { padding-left: 1rem; }
+.account-content a { color: var(--tblr-primary); font-weight: 600; }
+[data-bs-theme="dark"] .account-content a { color: #ffb184; }
+.account-name { max-width: 110px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.travel-avatar {
+    display: block;
+    width: 36px;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+    /* Круг диаметром 468 пикселей на исходном листе 1536 × 1024. */
+    background: url('../images/safari-avatars.png') 2.81% 5.04% / 328.205% auto no-repeat;
+}
+.travel-avatar[data-icon="2"] { background-position: 49.81% 5.22%; }
+.travel-avatar[data-icon="3"] { background-position: 97.1% 5.4%; }
+.travel-avatar[data-icon="4"] { background-position: 25.47% 95.14%; }
+.travel-avatar[data-icon="5"] { background-position: 73.97% 95.5%; }
+.navbar .travel-avatar { width: 44px; }
+.profile-icon { width: 100px; }
+.avatar-options {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(8px, 1.5vw, 16px);
+    max-width: 390px;
+    margin-block: 10px;
+}
+.avatar-options label { position: relative; cursor: pointer; }
+.avatar-options input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.avatar-options .travel-avatar { width: 100%; }
+.avatar-options input:checked + span { outline: 2px solid var(--tblr-primary); outline-offset: 3px; }
+.avatar-options input:focus-visible + span { outline: 3px solid var(--tblr-body-color); outline-offset: 3px; }
+@media (max-width: 767px) {
+    .account-layout { grid-template-columns: 1fr; margin-top: 0; }
+    .account-cover { display: none; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+    .account-name { max-width: 64px; }
+}

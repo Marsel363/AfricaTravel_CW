@@ -1,7 +1,15 @@
 from django.urls import path
 from . import views
 from . import explore_api
+from . import accounts
+
 urlpatterns = [
+    path('register/', accounts.register, name='register'),
+    path('login/', accounts.sign_in, name='login'),
+    path('logout/', accounts.sign_out, name='logout'),
+    path('account/', accounts.dashboard, name='account'),
+    path('account/edit/', accounts.edit_profile, name='edit_profile'),
+    path('account/password/', accounts.password, name='password'),
     path('explore/', explore_api.explore, name='explore'),
     path('api/v1/tours/', explore_api.tour_list, name='explore_api_list'),
     path('api/v1/tours/<int:pk>/', explore_api.tour_detail, name='explore_api_detail'),
