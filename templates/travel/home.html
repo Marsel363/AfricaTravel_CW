@@ -17,7 +17,17 @@
         </div>
         <a href="{% url 'catalog' %}" class="btn btn-outline-primary">Все направления</a>
     </div>
-    <div class="row row-cards">
-        {% include 'travel/partials/tour_grid.html' %}
-    </div>
+    <section class="tour-carousel" aria-label="Туры по Африке">
+        <div class="tour-track" id="tour-track" tabindex="0" role="group" aria-label="Лента туров">
+            {% include 'travel/partials/tour_grid.html' %}
+        </div>
+        <div class="tour-controls" hidden>
+            <button type="button" aria-controls="tour-track" aria-label="Предыдущий тур">←</button>
+            <button type="button" aria-controls="tour-track" aria-label="Следующий тур">→</button>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{% static 'js/carousel.js' %}"></script>
 {% endblock %}

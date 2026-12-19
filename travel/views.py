@@ -24,7 +24,7 @@ def favorite_ids(request):
 @ensure_csrf_cookie
 def home(request):
     return render(request, 'travel/home.html', {
-        'tours': Tour.objects.select_related('country', 'category')[:3],
+        'tours': Tour.objects.select_related('country', 'category').order_by('pk'),
         'favorite_ids': favorite_ids(request)
     })
 

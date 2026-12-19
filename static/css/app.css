@@ -567,3 +567,90 @@ button.trip-calendar-day:disabled {
 #schedule {
     scroll-margin-top: 1rem;
 }
+
+.tour-carousel {
+    position: relative;
+    --photo-height: 200px;
+}
+
+.tour-track {
+    --gap: 20px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-block: 4px;
+}
+
+.tour-track .tour-column {
+    width: 100%;
+    scroll-snap-align: start;
+}
+
+.tour-track .tour-image { height: var(--photo-height); }
+.tour-track .tour-card:hover { transform: none; }
+
+@media (max-width: 1199px) {
+    .tour-track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
+}
+
+@media (max-width: 767px) {
+    .tour-carousel { --photo-height: 210px; }
+    .tour-track { grid-auto-columns: 100%; }
+}
+
+.tour-controls:not([hidden]) {
+    display: flex;
+    position: absolute;
+    inset: 5px 14px auto;
+    height: var(--photo-height);
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 2;
+}
+.tour-controls button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffff73;
+    border-radius: 50%;
+    color: white;
+    background: rgb(16 28 24 / 42%);
+    backdrop-filter: blur(7px);
+    box-shadow: 0 2px 8px #0002;
+    font-size: 0;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity .22s, transform .22s, background-color .18s;
+}
+.tour-controls button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 12px;
+    height: 12px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: translateX(2px) rotate(-135deg);
+}
+.tour-controls button:last-child::before {
+    transform: translateX(-2px) rotate(45deg);
+}
+.tour-controls button:disabled { visibility: hidden; }
+.tour-controls button:hover { background: rgb(16 28 24 / 68%); }
+@media (hover: hover) and (pointer: fine) {
+    .tour-track:not(:hover, :focus-within) + .tour-controls:not(:hover, :focus-within) button {
+        opacity: 0;
+        transform: scale(.85);
+        pointer-events: none;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .tour-track { scroll-behavior: smooth; }
+}
