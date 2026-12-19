@@ -23,14 +23,12 @@
         category: '',
         month: '',
         max_price: '',
-        ordering: 'title',
-        page: 1,
+        ordering: 'popular',
         selected: null
     };
     const state = { ...defaults };
     const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
     let listController, detailController, listVersion = 0, detailVersion = 0, delay;
-    let currentPages = 1;
 
     // Только разметка задаётся в JS. Все сведения о турах приходят с сервера.
     function node(tag, className, text) {
@@ -50,14 +48,14 @@
         });
         state.search = state.search.slice(0, 100);
         if (![
-            'title',
+            'popular',
+            'departure',
             'price',
             '-price',
             'duration',
             '-duration'
         ].includes(state.ordering))
-            state.ordering = 'title';
-        state.page = Math.max(1, Math.min(1000000, Number.parseInt(params.get('page'), 10) || 1));
+            state.ordering = defaults.ordering;
         state.selected = /^\d+$/.test(params.get('selected') || '') ? Number(params.get('selected')) : null;
         fields.forEach(key => {
             // Пока справочники ещё не получены, значение остаётся в state.
@@ -74,8 +72,6 @@
                 params.set(key, state[key]);
 
         });
-        if (state.page > 1)
-            params.set('page', state.page);
         if (state.selected)
             params.set('selected', state.selected);
         history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
@@ -138,8 +134,8 @@
 
     function showLoading() {
         list.replaceChildren();
+        $('#explore-return').hidden = true;
         $('#explore-results').setAttribute('aria-busy', 'true');
-        $('#explore-pagination').hidden = true;
         $('#explore-status').textContent = 'Загружаем…';
         listMessage('Ищем подходящие путешествия…', 'loading');
         detailPlaceholder('Дождитесь результатов подбора.');
@@ -177,11 +173,10 @@
     function renderList(data) {
         options(form.elements.country, data.filters.countries, 'Все страны', 'slug', 'name', state.country);
         options(form.elements.category, data.filters.categories, 'Любой отдых', 'value', 'label', state.category);
-        state.page = data.page;
-        currentPages = data.pages;
         list.replaceChildren();
         $('#explore-status').textContent = data.count ? 'Найдено: ' + data.count : 'Нет совпадений';
         message.hidden = data.count > 0;
+        $('#explore-return').hidden = !data.count;
         if (!data.count) {
             listMessage('Туры не найдены. Измените запрос или сбросьте фильтры.');
             state.selected = null;
@@ -205,7 +200,6 @@
                 : 'Нет свободных выездов';
             body.append(node('span', 'explore-tour-meta', departure));
             body.append(node('span', 'explore-tour-price', money(tour.price)));
-            body.append(node('span', 'explore-tour-meta mt-1', 'Программа и подробности →'));
             button.append(image, body);
             button.addEventListener('click', () => {
                 state.selected = tour.id;
@@ -217,10 +211,6 @@
             list.append(button);
 
         });
-        $('#explore-pagination').hidden = data.pages <= 1;
-        $('#explore-prev').disabled = data.page <= 1;
-        $('#explore-next').disabled = data.page >= data.pages;
-        $('#explore-page-label').textContent = 'Страница ' + data.page + ' из ' + data.pages;
         if (data.results.length) {
             if (!data.results.some(tour => tour.id === state.selected))
                 state.selected = data.results[0].id;
@@ -250,7 +240,6 @@
             if (state[key])
                 params.set(key, state[key]);
         });
-        params.set('page', state.page);
         try {
             const data = await getJSON(root.dataset.listUrl + '?' + params, controller.signal);
             if (version !== listVersion || controller.signal.aborted)
@@ -353,7 +342,6 @@
         fields.forEach(key => {
             state[key] = form.elements.namedItem(key).value;
         });
-        state.page = 1;
         state.selected = null;
         saveURL();
         showLoading();
@@ -389,21 +377,14 @@
         loadList();
 
     });
+    $('#explore-return').addEventListener('click', () => {
+        const selected = list.querySelector('[aria-pressed="true"]');
+        if (selected) {
+            selected.focus({preventScroll: true});
+            selected.scrollIntoView({block: 'center'});
+        }
+    });
     $('#explore-refresh').addEventListener('click', loadList);
-    $('#explore-prev').addEventListener('click', () => {
-        if (state.page > 1) {
-            --state.page;
-            state.selected = null;
-            loadList();
-        }
-    });
-    $('#explore-next').addEventListener('click', () => {
-        if (state.page < currentPages) {
-            ++state.page;
-            state.selected = null;
-            loadList();
-        }
-    });
     window.addEventListener('popstate', () => {
         restoreURL();
         loadList();

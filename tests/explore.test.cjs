@@ -71,9 +71,10 @@ test('Загрузка списка и первой карточки', async () 
 });
 
 test('Восстановление условий и выбора из URL', async () => {
-    const {requests, form} = setup('?search=test&page=2&selected=4');
+    const {requests, form} = setup('?search=test&page=2&selected=4&ordering=departure');
     assert.equal(form.elements.search.value, 'test');
-    assert.equal(requests[0].url.searchParams.get('page'), '2');
+    assert.equal(requests[0].url.searchParams.get('ordering'), 'departure');
+    assert.equal(requests[0].url.searchParams.has('page'), false);
     await requests[0].reply(data([3, 4], 2));
     assert.equal(requests[1].url.pathname, '/api/v1/tours/4/');
 });
@@ -140,18 +141,17 @@ test('Быстрый ввод сразу отменяет запрос и отп
     assert.equal(requests[1].url.searchParams.get('search'), 'Кения');
 });
 
-test('Пагинация, сортировка и сброс', async () => {
+test('Все туры в одном списке, сортировка и сброс к популярным', async () => {
     const {requests, form, get, location} = setup();
-    await requests[0].reply(data());
-    get('next').emit();
-    assert.equal(requests[2].url.searchParams.get('page'), '2');
-    await requests[2].reply(data([3], 2));
+    assert.equal(requests[0].url.searchParams.get('ordering'), 'popular');
+    await requests[0].reply(data([3, 1, 2, 4, 7, 8, 5, 6, 9]));
+    assert.equal(get('list').children.length, 9);
     form.elements.ordering.value = 'price';
     form.emit('change', new Element('select'));
     await wait(10);
-    assert.equal(requests[4].url.searchParams.get('ordering'), 'price');
-    assert.equal(requests[4].url.searchParams.get('page'), '1');
+    assert.equal(requests[2].url.searchParams.get('ordering'), 'price');
+    assert.equal(requests[2].url.searchParams.has('page'), false);
     form.emit('reset');
-    assert.equal(form.elements.ordering.value, 'title');
+    assert.equal(form.elements.ordering.value, 'popular');
     assert.equal(location.searchParams.has('ordering'), false);
 });

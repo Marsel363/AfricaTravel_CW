@@ -12,7 +12,7 @@
             <div>
                 <div class="subheader">ВАШЕ СЛЕДУЮЩЕЕ ПУТЕШЕСТВИЕ</div>
                 <h1 class="page-title mt-1">Туры по Африке</h1>
-                <p class="text-secondary mt-2 mb-0">Выберите направление и узнайте больше о туре прямо здесь.</p>
+                <p class="text-secondary mt-2 mb-0">Выберите тур, чтобы посмотреть программу и доступные даты.</p>
             </div>
             <button class="btn btn-outline-secondary" id="explore-refresh" type="button">Обновить туры</button>
         </div>
@@ -58,7 +58,8 @@
                 <div>
                     <label class="form-label" for="explore-ordering">Сортировка</label>
                     <select class="form-select" id="explore-ordering" name="ordering">
-                        <option value="title">По названию</option>
+                        <option value="popular">По популярности</option>
+                        <option value="departure">Ближайшие выезды</option>
                         <option value="price">Сначала дешевле</option>
                         <option value="-price">Сначала дороже</option>
                         <option value="duration">Сначала короткие</option>
@@ -88,16 +89,6 @@
                 </div>
                 <div id="explore-message" class="card p-4 mb-3" role="status"></div>
                 <div id="explore-list" class="explore-list"></div>
-                <nav
-                    class="explore-pagination mt-3"
-                    aria-label="Страницы туров"
-                    hidden
-                    id="explore-pagination"
-                >
-                    <button class="btn btn-outline-secondary" type="button" id="explore-prev">Назад</button>
-                    <span id="explore-page-label" aria-live="polite"></span>
-                    <button class="btn btn-outline-secondary" type="button" id="explore-next">Далее</button>
-                </nav>
             </section>
             <aside
                 class="card explore-detail"
@@ -108,6 +99,7 @@
                 <div class="card-header">
                     <h2 class="card-title" id="explore-detail-title">Ваше путешествие</h2>
                 </div>
+                <button type="button" class="btn btn-link d-md-none" id="explore-return">↑ Вернуться к выбранному туру</button>
                 <div id="explore-detail-content" class="card-body" aria-live="polite">
                     <p class="text-secondary mb-0">Выберите тур из списка, чтобы посмотреть программу и стоимость.</p>
                 </div>

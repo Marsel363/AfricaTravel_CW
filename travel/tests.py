@@ -33,6 +33,13 @@ class TravelTests(TestCase):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
 
+    def test_default_catalog_order(self):
+        results = self.catalog().json()["results"]
+        self.assertEqual(len(results), Tour.objects.count())
+        self.assertEqual([tour["title"] for tour in results[:4]], [
+            "Южная Африка", "Сафари в Кении", "Пляжи Занзибара", "Египет море и история",
+        ])
+
     def test_pages_cover_catalog_once(self):
         ids = []
         for page in range(1, 4):
@@ -48,9 +55,22 @@ class TravelTests(TestCase):
     def test_budget(self):
         self.assertEqual(self.catalog(max_price=1).json()["results"], [])
 
+    def test_order_by_available_departure(self):
+        self.tour.departures.update(is_active=False)
+        results = self.catalog(ordering="departure").json()["results"]
+        dates = [item["next_date"] for item in results if item["next_date"]]
+        self.assertTrue(dates)
+        self.assertEqual(dates, sorted(dates))
+        self.assertEqual(results[-1]["id"], self.tour.pk)
+        self.assertIsNone(results[-1]["next_date"])
+        month = dates[0][:7]
+        filtered = self.catalog(ordering="departure", month=month).json()["results"]
+        self.assertEqual([item["next_date"] for item in filtered],
+                         [d for d in dates if d.startswith(month)])
+
     def test_price_order(self):
         results = self.catalog(ordering="-price").json()["results"]
-        expected = Tour.objects.order_by("-price").values_list("price", flat=True)[:3]
+        expected = Tour.objects.order_by("-price").values_list("price", flat=True)
         self.assertEqual([item["price"] for item in results], list(expected))
 
     def test_invalid_filters(self):
