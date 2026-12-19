@@ -74,5 +74,5 @@ django.setup()
 from travel.models import Tour
 if not Tour.objects.exists():
     run('manage.py', 'seed_data')
-print(f'AfricaTravel: http://{address}/tours/  Остановка: Ctrl+C', flush=True)
+print(f'AfricaTravel: http://{address}/  Остановка: Ctrl+C', flush=True)
 sys.exit(subprocess.call([sys.executable, 'manage.py', 'runserver', address, '--noreload']))
